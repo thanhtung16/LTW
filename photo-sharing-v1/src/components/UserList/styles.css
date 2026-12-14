@@ -1,0 +1,5 @@
+.user-list h2 { margin-top: 0; }
+.user-list ul { padding: 0; list-style: none; }
+.user-list li { padding: 9px 0; border-bottom: 1px solid #eee; }
+.user-list a { color: #1976d2; text-decoration: none; }
+.user-list a:hover { text-decoration: underline; }

@@ -1,0 +1,8 @@
+{
+  "name": "Photo Sharing Final",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "app",
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+  "forwardPorts": [3000, 8081],
+  "postCreateCommand": "npm --prefix photo-sharing-server ci && npm --prefix photo-sharing-v1 ci && npm --prefix photo-sharing-server run load"
+}

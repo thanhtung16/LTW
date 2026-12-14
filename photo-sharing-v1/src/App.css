@@ -1,0 +1,54 @@
+.main-content {
+  max-width: 1100px;
+  margin: 85px auto 25px;
+  padding: 0 16px;
+}
+.layout {
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  gap: 16px;
+}
+.sidebar, .content, .login-register {
+  background: white;
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+.content { min-height: 500px; }
+.loading { text-align: center; margin-top: 100px; }
+.error { color: #b00020; }
+.success { color: #167a39; }
+button, .button {
+  display: inline-block;
+  padding: 9px 14px;
+  border: 0;
+  border-radius: 4px;
+  background: #1976d2;
+  color: white;
+  text-decoration: none;
+  cursor: pointer;
+  font: inherit;
+}
+button:disabled { background: #aaa; cursor: default; }
+input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 9px;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+  font: inherit;
+}
+.login-register { max-width: 650px; margin: auto; }
+.login-register form { margin: 20px 0; }
+.login-register form > label { display: block; max-width: 300px; margin: 12px 0; }
+.login-register label { font-weight: 500; }
+.login-register label input { display: block; margin-top: 5px; }
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 15px 0;
+}
+@media (max-width: 700px) {
+  .layout, .form-grid { grid-template-columns: 1fr; }
+}

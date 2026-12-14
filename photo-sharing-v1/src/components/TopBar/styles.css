@@ -1,0 +1,26 @@
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  padding: 0 20px;
+  background: #1976d2;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  z-index: 10;
+}
+.topbar-title { flex: 1; }
+.topbar-actions { display: flex; align-items: center; gap: 10px; }
+.topbar button, .topbar .button {
+  background: white;
+  color: #1976d2;
+  font-size: 14px;
+}
+@media (max-width: 600px) {
+  .topbar-title { display: none; }
+  .topbar-actions { margin-left: auto; }
+  .topbar { gap: 8px; padding: 0 10px; }
+}
