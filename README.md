@@ -24,7 +24,7 @@ Mật khẩu được lưu dưới dạng mã băm trong MongoDB. Giao diện g�
 
 ## Chạy trên GitHub Codespaces
 
-Kho đã có cấu hình trong `.devcontainer/` để mở Node.js và MongoDB cùng nhau. Khi tạo Codespace, các thư viện được cài và dữ liệu mẫu được nạp tự động. Sau đó mở hai cửa sổ dòng lệnh:
+Kho đã có cấu hình trong `.devcontainer/` để mở Node.js và MongoDB cùng nhau. Khi tạo Codespace, các thư viện được cài và dữ liệu mẫu được nạp tự động. Chờ cửa sổ `GitHub Codespaces: Configuration` chạy xong rồi mở hai cửa sổ dòng lệnh:
 
 1. Chạy máy chủ: `npm --prefix photo-sharing-server start`.
 2. Chạy giao diện: `HOST=0.0.0.0 npm --prefix photo-sharing-v1 start`.
