@@ -1,4 +1,4 @@
-.topbar {
+#thanhTren {
   position: fixed;
   top: 0;
   left: 0;
@@ -12,15 +12,16 @@
   gap: 24px;
   z-index: 10;
 }
-.topbar-title { flex: 1; }
-.topbar-actions { display: flex; align-items: center; gap: 10px; }
-.topbar button, .topbar .button {
+#thanhTren p { margin: 0; }
+#tieuDe { flex: 1; }
+#thanhTren div { display: flex; align-items: center; gap: 10px; }
+#thanhTren button, #thanhTren label {
   background: white;
   color: #1976d2;
   font-size: 14px;
 }
 @media (max-width: 600px) {
-  .topbar-title { display: none; }
-  .topbar-actions { margin-left: auto; }
-  .topbar { gap: 8px; padding: 0 10px; }
+  #tieuDe { display: none; }
+  #thanhTren div { margin-left: auto; }
+  #thanhTren { gap: 8px; padding: 0 10px; }
 }

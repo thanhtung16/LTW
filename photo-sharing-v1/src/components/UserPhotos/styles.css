@@ -1,21 +1,26 @@
-.user-photos h2 { margin-top: 0; }
-.photo-card {
+#anh h2 { margin-top: 0; }
+
+/* Mỗi ảnh nằm trong một div riêng. */
+#anh div {
   border: 1px solid #ddd;
   border-radius: 6px;
   padding: 16px;
   margin-bottom: 20px;
 }
-.photo-card img {
+#anh img {
   display: block;
   max-width: 100%;
   max-height: 550px;
   margin: auto;
 }
-.photo-card .date { color: #666; font-size: 14px; }
-.photo-comment { border-top: 1px solid #eee; padding: 10px 0; }
-.photo-comment p { margin: 5px 0; }
-.comment-form { display: flex; gap: 8px; margin-top: 15px; }
-.comment-form input { flex: 1; }
+#anh p { color: #666; font-size: 14px; }
+
+/* Bình luận bên dưới mỗi ảnh */
+#anh ul { list-style: none; padding: 0; }
+#anh li { border-top: 1px solid #eee; padding: 10px 0; }
+#anh li p { margin: 5px 0; }
+#anh form { display: flex; gap: 8px; margin-top: 15px; }
+#anh input { flex: 1; }
 @media (max-width: 600px) {
-  .comment-form { flex-direction: column; }
+  #anh form { flex-direction: column; }
 }

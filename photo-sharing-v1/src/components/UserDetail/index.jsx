@@ -20,16 +20,16 @@ function UserDetail({ setTitle }) {
       .catch((problem) => setError(problem.message));
   }, [userId, setTitle]);
 
-  if (error) return <p className="error">{error}</p>;
+  if (error) return <span>{error}</span>;
   if (!user) return <p>Đang tải...</p>;
 
   return (
-    <div className="user-detail">
+    <div id="thongTin">
       <h2>{user.first_name} {user.last_name}</h2>
       <p><b>Địa điểm:</b> {user.location || "Chưa cập nhật"}</p>
       <p><b>Nghề nghiệp:</b> {user.occupation || "Chưa cập nhật"}</p>
       <p><b>Giới thiệu:</b> {user.description || "Chưa cập nhật"}</p>
-      <Link className="button" to={"/photos/" + user._id}>Xem ảnh</Link>
+      <Link to={"/photos/" + user._id}>Xem ảnh</Link>
     </div>
   );
 }

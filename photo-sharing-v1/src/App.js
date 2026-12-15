@@ -56,7 +56,7 @@ function AppContent() {
   }
 
   if (loading) {
-    return <p className="loading">Đang tải...</p>;
+    return <p id="dangTai">Đang tải...</p>;
   }
 
   if (!currentUser) {
@@ -67,7 +67,7 @@ function AppContent() {
     return (
       <div>
         <TopBar title="Chia sẻ ảnh" />
-        <div className="main-content">
+        <div id="trang">
           <LoginRegister onLogin={handleLogin} />
         </div>
       </div>
@@ -82,13 +82,11 @@ function AppContent() {
   return (
     <div>
       <TopBar currentUser={currentUser} title={pageTitle} onLogout={handleLogout} onUpload={handleUpload} />
-      <div className="main-content">
-        {error && <p className="error">{error}</p>}
-        <div className="layout">
-          <div className="sidebar">
-            <UserList />
-          </div>
-          <div className="content">
+      <div id="trang">
+        {error && <span>{error}</span>}
+        <div id="boCuc">
+          <UserList />
+          <div id="noiDung">
             <Routes>
               <Route path="/users" element={<p>Chọn một người để xem thông tin.</p>} />
               <Route path="/users/:userId" element={<UserDetail setTitle={setTitle} />} />

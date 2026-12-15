@@ -43,11 +43,11 @@ function UserPhotos({ setTitle, refreshKey }) {
     return <p>Đang tải...</p>;
   }
   if (error) {
-    return <p className="error">{error}</p>;
+    return <span>{error}</span>;
   }
 
   return (
-    <div className="user-photos">
+    <div id="anh">
       <h2>Ảnh của {name}</h2>
       {photos.length === 0 && <p>Chưa có ảnh.</p>}
       {photos.map((photo) => (
@@ -74,28 +74,28 @@ function PhotoCard({ photo, name, onComment }) {
   }
 
   return (
-    <div className="photo-card">
+    <div>
       <img src={"/images/" + photo.file_name} alt={"Ảnh của " + name} />
-      <p className="date">Đăng lúc {new Date(photo.date_time).toLocaleString("vi-VN")}</p>
+      <p>Đăng lúc {new Date(photo.date_time).toLocaleString("vi-VN")}</p>
 
       <h3>Bình luận</h3>
       {photo.comments.length === 0 && <p>Chưa có bình luận.</p>}
-      {photo.comments.map((item) => (
-        <div className="photo-comment" key={item._id}>
-          <p className="date">{new Date(item.date_time).toLocaleString("vi-VN")}</p>
-          <p>
+      <ul>
+        {photo.comments.map((item) => (
+          <li key={item._id}>
+            <p>{new Date(item.date_time).toLocaleString("vi-VN")}</p>
             {item.user && (
               <Link to={"/users/" + item.user._id}>
                 {item.user.first_name} {item.user.last_name}
               </Link>
             )}
             {item.user && ": "}{item.comment}
-          </p>
-        </div>
-      ))}
+          </li>
+        ))}
+      </ul>
 
-      {error && <p className="error">{error}</p>}
-      <form className="comment-form" onSubmit={submitComment}>
+      {error && <span>{error}</span>}
+      <form onSubmit={submitComment}>
         <input
           aria-label="Thêm bình luận"
           placeholder="Viết bình luận"

@@ -11,14 +11,14 @@ function TopBar({ currentUser, title, onLogout, onUpload }) {
   }
 
   return (
-    <div className="topbar">
+    <div id="thanhTren">
       <b>Tùng</b>
-      <span className="topbar-title">{title}</span>
-      {!currentUser && <span>Vui lòng đăng nhập</span>}
+      <p id="tieuDe">{title}</p>
+      {!currentUser && <p>Vui lòng đăng nhập</p>}
       {currentUser && (
-        <div className="topbar-actions">
-          <span>Xin chào, {currentUser.first_name}</span>
-          <label className="button">
+        <div>
+          <p>Xin chào, {currentUser.first_name}</p>
+          <label>
             Thêm ảnh
             <input type="file" accept="image/*" hidden onChange={handleFile} />
           </label>

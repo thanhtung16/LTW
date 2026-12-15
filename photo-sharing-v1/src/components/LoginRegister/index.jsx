@@ -87,12 +87,12 @@ function LoginRegister({ onLogin }) {
   }
 
   return (
-    <div className="login-register">
+    <div id="taiKhoan">
       <h2>Chào mừng đến với ứng dụng chia sẻ ảnh</h2>
-      {error && <p className="error">{error}</p>}
-      {message && <p className="success">{message}</p>}
+      {error && <span>{error}</span>}
+      {message && <p id="thanhCong">{message}</p>}
 
-      <form onSubmit={login}>
+      <form id="dangNhap" onSubmit={login}>
         <h3>Đăng nhập</h3>
         <label>Tên đăng nhập
           <input value={loginName} onChange={(event) => setLoginName(event.target.value)} />
@@ -103,11 +103,9 @@ function LoginRegister({ onLogin }) {
         <button type="submit">Đăng nhập</button>
       </form>
 
-      <div className="divider"></div>
-
-      <form onSubmit={register}>
+      <form id="dangKy" onSubmit={register}>
         <h3>Đăng ký</h3>
-        <div className="form-fields">
+        <div id="oDangKy">
           <label>Tên đăng nhập
             <input value={username} onChange={(event) => setUsername(event.target.value)} />
           </label>
