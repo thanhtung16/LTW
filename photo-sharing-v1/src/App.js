@@ -52,7 +52,12 @@ function AppContent() {
 
   return (
     <>
-      <TopBar currentUser={currentUser} title={title} onLogout={handleLogout} onUpload={handleUpload} />
+      <TopBar
+        currentUser={currentUser}
+        title={location.pathname === "/users" ? "Người dùng" : title}
+        onLogout={handleLogout}
+        onUpload={handleUpload}
+      />
       <main className="main-content">
         {error && <p className="error">{error}</p>}
         {!currentUser ? (
@@ -68,6 +73,7 @@ function AppContent() {
             <aside className="sidebar"><UserList /></aside>
             <section className="content">
               <Routes>
+                <Route path="/users" element={<p>Chọn một người để xem thông tin.</p>} />
                 <Route path="/users/:userId" element={<UserDetail setTitle={setTitle} />} />
                 <Route path="/photos/:userId" element={<UserPhotos setTitle={setTitle} refreshKey={refreshKey} />} />
                 <Route path="*" element={<Navigate to={`/users/${currentUser._id}`} replace />} />

@@ -1,12 +1,12 @@
-# Ứng dụng chia sẻ ảnh
+# Final Project – Ứng dụng chia sẻ ảnh
 
-| Bài | Thư mục | Nội dung |
-| --- | --- | --- |
-| [Lab 1](lab1/) | `lab1/` | Xem người dùng, thông tin cá nhân, ảnh và bình luận. Lấy dữ liệu mẫu qua `fetchModel`. |
-| [Lab 2](lab2/) | `lab2/` | Viết API đọc dữ liệu từ MongoDB và kết nối với giao diện Lab 1. |
-| Final | [photo-sharing-v1](photo-sharing-v1/) và [photo-sharing-server](photo-sharing-server/) ở thư mục gốc | Đăng nhập và đăng xuất, thêm bình luận, tải ảnh, đăng ký tài khoản có mật khẩu. |
+Ứng dụng gồm [giao diện React](photo-sharing-v1/src/) và [máy chủ Express](photo-sharing-server/) dùng MongoDB. Các chức năng của Lab 1 và Lab 2 chạy chung trong bản Final.
 
-Cả ba bài dùng React, React Router, HTML và CSS thường. Mỗi bài chạy riêng trên cổng 3000 và 8081. Dừng hai lệnh đang chạy bằng Ctrl+C trước khi đổi bài.
+| Phần | Chức năng |
+| --- | --- |
+| Lab 1 | Sau khi đăng nhập, mở `/users` để xem danh sách. Chọn một người để xem hồ sơ, ảnh và bình luận. Bấm tên tác giả bình luận để mở hồ sơ của họ. |
+| Lab 2 | Giao diện dùng [fetchModel](photo-sharing-v1/src/lib/fetchModelData.js) để đọc dữ liệu qua [API người dùng](photo-sharing-server/routes/UserRouter.js) và [API ảnh](photo-sharing-server/routes/PhotoRouter.js). |
+| Final | Đăng nhập, đăng xuất, bình luận dưới ảnh, tải ảnh lên và đăng ký tài khoản có mật khẩu. |
 
 ## Chạy Final trên GitHub Codespaces
 

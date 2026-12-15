@@ -1,6 +1,0 @@
-{
-  "name": "photo-sharing-lab1-server",
-  "version": "1.0.0",
-  "private": true,
-  "scripts": { "start": "node index.js" }
-}
