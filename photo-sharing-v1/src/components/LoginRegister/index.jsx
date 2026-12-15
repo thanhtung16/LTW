@@ -70,7 +70,7 @@ function LoginRegister({ onLogin }) {
 
       <form onSubmit={register}>
         <h3>Đăng ký</h3>
-        <div className="form-grid">
+        <div className="form-fields">
           <label>Tên đăng nhập
             <input value={form.login_name} onChange={(event) => setForm({ ...form, login_name: event.target.value })} required />
           </label>

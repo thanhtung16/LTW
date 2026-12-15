@@ -4,7 +4,7 @@ import "./styles.css";
 function TopBar({ currentUser, title, onLogout, onUpload }) {
   return (
     <header className="topbar">
-      <strong>Tung</strong>
+      <strong>Tùng</strong>
       <span className="topbar-title">{title}</span>
       {currentUser ? (
         <div className="topbar-actions">

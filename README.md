@@ -1,32 +1,35 @@
-# Dự án cuối kỳ: Chia sẻ ảnh
+# Ứng dụng chia sẻ ảnh
 
-Bản này tập trung vào 4 phần bắt buộc của bài cuối kỳ: đăng nhập, đăng xuất, đăng ký, thêm bình luận và tải ảnh. Giao diện dùng các thẻ HTML cơ bản và CSS thường; phần React dùng `useState`, `useEffect` và React Router.
+| Bài | Thư mục | Nội dung |
+| --- | --- | --- |
+| [Lab 1](lab1/) | `lab1/` | Xem người dùng, thông tin cá nhân, ảnh và bình luận. Lấy dữ liệu mẫu qua `fetchModel`. |
+| [Lab 2](lab2/) | `lab2/` | Viết API đọc dữ liệu từ MongoDB và kết nối với giao diện Lab 1. |
+| Final | [photo-sharing-v1](photo-sharing-v1/) và [photo-sharing-server](photo-sharing-server/) ở thư mục gốc | Đăng nhập và đăng xuất, thêm bình luận, tải ảnh, đăng ký tài khoản có mật khẩu. |
 
-## Chạy
+Cả ba bài dùng React, React Router, HTML và CSS thường. Mỗi bài chạy riêng trên cổng 3000 và 8081. Dừng hai lệnh đang chạy bằng Ctrl+C trước khi đổi bài.
 
-1. Chuẩn bị Node.js và MongoDB trên máy hoặc MongoDB Atlas.
-2. Vào `photo-sharing-server`, chạy `npm install`. Tạo file `.env` từ `.env.example` và sửa `DB_URL`, `SESSION_SECRET`.
-3. Chạy `npm run load` một lần để nạp dữ liệu mẫu. Lệnh này xóa dữ liệu cũ của ứng dụng trong cơ sở dữ liệu được chọn.
-4. Chạy `npm start` trong `photo-sharing-server`.
-5. Vào `photo-sharing-v1`, chạy `npm install` rồi `npm start`. Mở `http://localhost:3000`.
+## Chạy Final trên GitHub Codespaces
 
-Tài khoản mẫu: `ian`, `ellen`, `peregrin`, `rey`, `april`, `john`. Mật khẩu chung: `password`. Có thể đăng ký tài khoản mới trên trang đăng nhập.
+Chọn **Code → Codespaces** trên GitHub. Khi tạo Codespace mới, chờ `GitHub Codespaces: Configuration` cài xong thư viện và nạp dữ liệu mẫu. Mở hai cửa sổ dòng lệnh tại thư mục gốc.
 
-Tên người dùng, phần mô tả và bình luận mẫu được giữ nguyên theo dữ liệu của đề.
+Chạy máy chủ ở cửa sổ thứ nhất.
 
-Mật khẩu được lưu dưới dạng mã băm trong MongoDB. Giao diện gọi máy chủ qua cấu hình `proxy` ở cổng 8081; nếu đổi cổng máy chủ thì sửa `proxy` trong `photo-sharing-v1/package.json`.
+```sh
+npm --prefix photo-sharing-server start
+```
 
-## Kiểm tra
+Chạy giao diện ở cửa sổ thứ hai.
 
-- Giao diện: `npm run build`, `CI=true npm test -- --watch=false`.
-- Máy chủ: `node --check index.js`.
-- Cần MongoDB đang chạy để thử toàn bộ luồng với dữ liệu thật.
+```sh
+HOST=0.0.0.0 npm --prefix photo-sharing-v1 start
+```
 
-## Chạy trên GitHub Codespaces
+Trong **Ports**, mở cổng **3000** ở tab trình duyệt riêng. Đăng nhập thử bằng `ian` với mật khẩu `password`. Các tài khoản mẫu khác gồm `ellen`, `peregrin`, `rey`, `april` và `john` cũng dùng mật khẩu này.
 
-Kho đã có cấu hình trong `.devcontainer/` để mở Node.js và MongoDB cùng nhau. Khi tạo Codespace, các thư viện được cài và dữ liệu mẫu được nạp tự động. Chờ cửa sổ `GitHub Codespaces: Configuration` chạy xong rồi mở hai cửa sổ dòng lệnh:
+## Chạy Final trên máy cá nhân
 
-1. Chạy máy chủ: `npm --prefix photo-sharing-server start`.
-2. Chạy giao diện: `HOST=0.0.0.0 npm --prefix photo-sharing-v1 start`.
+1. Cài Node.js và bật MongoDB. Cơ sở dữ liệu mặc định là `photo-sharing`. Nếu cần đổi kết nối, tạo `photo-sharing-server/.env` theo `.env.example`.
+2. Trong `photo-sharing-server`, chạy `npm ci`. Với cơ sở dữ liệu mới, chạy `npm run load` một lần, sau đó chạy `npm start`.
+3. Trong `photo-sharing-v1`, chạy `npm ci` rồi `npm start`. Mở [trang ứng dụng](http://localhost:3000).
 
-Mở cổng 3000 được Codespaces chuyển tiếp để xem ứng dụng. Tài khoản mẫu và mật khẩu nằm ở phần trên.
+**Lưu ý** — Lệnh `npm run load` xóa người dùng, ảnh và bình luận trong cơ sở dữ liệu đã chọn rồi nạp lại dữ liệu mẫu.
