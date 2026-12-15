@@ -8,6 +8,7 @@ const { hashPassword } = require("./password");
 
 async function dbLoad() {
   await dbConnect();
+  // Lệnh nạp lại dữ liệu sẽ xóa dữ liệu cũ trước.
   await User.deleteMany({});
   await Photo.deleteMany({});
   await SchemaInfo.deleteMany({});
@@ -32,7 +33,7 @@ async function dbLoad() {
     const photos = models.photoOfUserModel(user._id);
     for (const photo of photos) {
       const comments = [];
-      for (const item of photo.comments || []) {
+      for (const item of photo.comments) {
         comments.push({
           comment: item.comment,
           date_time: item.date_time,

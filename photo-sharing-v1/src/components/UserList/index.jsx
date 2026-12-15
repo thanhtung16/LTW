@@ -7,24 +7,25 @@ function UserList() {
   const [users, setUsers] = useState([]);
   const [error, setError] = useState("");
 
+  // Lấy danh sách một lần khi mở trang.
   useEffect(() => {
     fetchModel("/user/list")
-      .then(setUsers)
+      .then((data) => setUsers(data))
       .catch((problem) => setError(problem.message));
   }, []);
 
   return (
-    <nav className="user-list">
+    <div className="user-list">
       <h2>Người dùng</h2>
       {error && <p className="error">{error}</p>}
       <ul>
         {users.map((user) => (
           <li key={user._id}>
-            <Link to={`/users/${user._id}`}>{user.first_name} {user.last_name}</Link>
+            <Link to={"/users/" + user._id}>{user.first_name} {user.last_name}</Link>
           </li>
         ))}
       </ul>
-    </nav>
+    </div>
   );
 }
 

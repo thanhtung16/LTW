@@ -17,17 +17,24 @@ function AppContent() {
   const location = useLocation();
   const navigate = useNavigate();
 
+  // Khi mở trang, kiểm tra xem người dùng đã đăng nhập chưa.
   useEffect(() => {
     fetchModel("/admin/session")
-      .then(setCurrentUser)
+      .then((user) => setCurrentUser(user))
       .catch(() => setCurrentUser(null))
       .finally(() => setLoading(false));
   }, []);
+
+  function handleLogin(user) {
+    setCurrentUser(user);
+    navigate("/users/" + user._id);
+  }
 
   async function handleLogout() {
     try {
       await postModel("/admin/logout", {});
       setCurrentUser(null);
+      setError("");
       setTitle("Chia sẻ ảnh");
       navigate("/login");
     } catch (problem) {
@@ -42,52 +49,65 @@ function AppContent() {
       await fetchModel("/photos/new", { method: "POST", body: data });
       setRefreshKey(refreshKey + 1);
       setError("");
-      navigate(`/photos/${currentUser._id}`);
+      navigate("/photos/" + currentUser._id);
     } catch (problem) {
       setError(problem.message);
     }
   }
 
-  if (loading) return <p className="loading">Đang tải...</p>;
+  if (loading) {
+    return <p className="loading">Đang tải...</p>;
+  }
+
+  if (!currentUser) {
+    if (location.pathname !== "/login") {
+      return <Navigate to="/login" replace />;
+    }
+
+    return (
+      <div>
+        <TopBar title="Chia sẻ ảnh" />
+        <div className="main-content">
+          <LoginRegister onLogin={handleLogin} />
+        </div>
+      </div>
+    );
+  }
+
+  let pageTitle = title;
+  if (location.pathname === "/users") {
+    pageTitle = "Người dùng";
+  }
 
   return (
-    <>
-      <TopBar
-        currentUser={currentUser}
-        title={location.pathname === "/users" ? "Người dùng" : title}
-        onLogout={handleLogout}
-        onUpload={handleUpload}
-      />
-      <main className="main-content">
+    <div>
+      <TopBar currentUser={currentUser} title={pageTitle} onLogout={handleLogout} onUpload={handleUpload} />
+      <div className="main-content">
         {error && <p className="error">{error}</p>}
-        {!currentUser ? (
-          <>
-            {location.pathname !== "/login" && <Navigate to="/login" replace />}
-            <LoginRegister onLogin={(user) => {
-              setCurrentUser(user);
-              navigate(`/users/${user._id}`);
-            }} />
-          </>
-        ) : (
-          <div className="layout">
-            <aside className="sidebar"><UserList /></aside>
-            <section className="content">
-              <Routes>
-                <Route path="/users" element={<p>Chọn một người để xem thông tin.</p>} />
-                <Route path="/users/:userId" element={<UserDetail setTitle={setTitle} />} />
-                <Route path="/photos/:userId" element={<UserPhotos setTitle={setTitle} refreshKey={refreshKey} />} />
-                <Route path="*" element={<Navigate to={`/users/${currentUser._id}`} replace />} />
-              </Routes>
-            </section>
+        <div className="layout">
+          <div className="sidebar">
+            <UserList />
           </div>
-        )}
-      </main>
-    </>
+          <div className="content">
+            <Routes>
+              <Route path="/users" element={<p>Chọn một người để xem thông tin.</p>} />
+              <Route path="/users/:userId" element={<UserDetail setTitle={setTitle} />} />
+              <Route path="/photos/:userId" element={<UserPhotos setTitle={setTitle} refreshKey={refreshKey} />} />
+              <Route path="*" element={<Navigate to={"/users/" + currentUser._id} replace />} />
+            </Routes>
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }
 
 function App() {
-  return <Router><AppContent /></Router>;
+  return (
+    <Router>
+      <AppContent />
+    </Router>
+  );
 }
 
 export default App;

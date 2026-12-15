@@ -6,13 +6,21 @@ const router = express.Router();
 
 router.get("/:id", async (request, response) => {
   try {
-    if (!mongoose.isValidObjectId(request.params.id) || !(await User.exists({ _id: request.params.id }))) {
+    const userId = request.params.id;
+    if (!mongoose.isValidObjectId(userId)) {
       return response.status(400).send("Không tìm thấy người dùng.");
     }
-    const photos = await Photo.find({ user_id: request.params.id }, "_id user_id comments file_name date_time").sort({ date_time: -1 });
+    const owner = await User.exists({ _id: userId });
+    if (!owner) {
+      return response.status(400).send("Không tìm thấy người dùng.");
+    }
+
+    // Lấy ảnh mới nhất trước.
+    const photos = await Photo.find({ user_id: userId }).sort({ date_time: -1 });
     const result = [];
 
     for (const photo of photos) {
+      // Mỗi bình luận chỉ lưu mã người viết nên cần tìm thêm họ tên.
       const comments = [];
       for (const item of photo.comments) {
         const user = await User.findById(item.user_id, "_id first_name last_name");
@@ -20,7 +28,7 @@ router.get("/:id", async (request, response) => {
           _id: item._id,
           comment: item.comment,
           date_time: item.date_time,
-          user: user ? { _id: user._id, first_name: user.first_name, last_name: user.last_name } : null,
+          user: user,
         });
       }
       result.push({
@@ -28,7 +36,7 @@ router.get("/:id", async (request, response) => {
         user_id: photo.user_id,
         file_name: photo.file_name,
         date_time: photo.date_time,
-        comments,
+        comments: comments,
       });
     }
 

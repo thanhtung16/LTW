@@ -5,10 +5,13 @@ const { hashPassword } = require("../db/password");
 const router = express.Router();
 
 function requireLogin(request, response, next) {
-  if (!request.session.userId) return response.status(401).send("Vui lòng đăng nhập.");
+  if (!request.session.userId) {
+    return response.status(401).send("Vui lòng đăng nhập.");
+  }
   next();
 }
 
+// Lấy danh sách bên trái. Chỉ cần mã, tên và họ.
 router.get("/list", requireLogin, async (request, response) => {
   try {
     const users = await User.find({}, "_id first_name last_name").sort({ first_name: 1 });
@@ -18,6 +21,7 @@ router.get("/list", requireLogin, async (request, response) => {
   }
 });
 
+// Lấy thông tin chi tiết khi bấm vào một người.
 router.get("/:id", requireLogin, async (request, response) => {
   try {
     if (!mongoose.isValidObjectId(request.params.id)) {
@@ -31,30 +35,60 @@ router.get("/:id", requireLogin, async (request, response) => {
   }
 });
 
+// Bỏ khoảng trắng thừa ở đầu và cuối ô nhập.
+function cleanText(value) {
+  if (typeof value !== "string") {
+    return "";
+  }
+  return value.trim();
+}
+
+// Đăng ký tài khoản.
 router.post("/", async (request, response) => {
   try {
     const data = request.body || {};
-    const login_name = typeof data.login_name === "string" ? data.login_name.trim().toLowerCase() : "";
-    const first_name = typeof data.first_name === "string" ? data.first_name.trim() : "";
-    const last_name = typeof data.last_name === "string" ? data.last_name.trim() : "";
-    const password = typeof data.password === "string" ? data.password : "";
-    if (!login_name) return response.status(400).send("Vui lòng nhập tên đăng nhập.");
-    if (!first_name) return response.status(400).send("Vui lòng nhập tên.");
-    if (!last_name) return response.status(400).send("Vui lòng nhập họ.");
-    if (!password.trim()) return response.status(400).send("Vui lòng nhập mật khẩu.");
-    if (await User.exists({ login_name })) return response.status(400).send("Tên đăng nhập đã tồn tại.");
+    const loginName = cleanText(data.login_name).toLowerCase();
+    const firstName = cleanText(data.first_name);
+    const lastName = cleanText(data.last_name);
+
+    if (!loginName) {
+      return response.status(400).send("Vui lòng nhập tên đăng nhập.");
+    }
+    if (!firstName) {
+      return response.status(400).send("Vui lòng nhập tên.");
+    }
+    if (!lastName) {
+      return response.status(400).send("Vui lòng nhập họ.");
+    }
+    if (!cleanText(data.password)) {
+      return response.status(400).send("Vui lòng nhập mật khẩu.");
+    }
+
+    const existingUser = await User.exists({ login_name: loginName });
+    if (existingUser) {
+      return response.status(400).send("Tên đăng nhập đã tồn tại.");
+    }
+
     const user = await User.create({
-      login_name,
-      password: hashPassword(password),
-      first_name,
-      last_name,
-      location: typeof data.location === "string" ? data.location.trim() : "",
-      description: typeof data.description === "string" ? data.description.trim() : "",
-      occupation: typeof data.occupation === "string" ? data.occupation.trim() : "",
+      login_name: loginName,
+      password: hashPassword(data.password),
+      first_name: firstName,
+      last_name: lastName,
+      location: cleanText(data.location),
+      description: cleanText(data.description),
+      occupation: cleanText(data.occupation),
     });
-    response.json({ _id: user._id, login_name: user.login_name, first_name: user.first_name });
+
+    response.json({
+      _id: user._id,
+      login_name: user.login_name,
+      first_name: user.first_name,
+    });
   } catch (error) {
-    if (error.code === 11000) return response.status(400).send("Tên đăng nhập đã tồn tại.");
+    // MongoDB báo lỗi 11000 nếu hai người cùng đăng ký một tên.
+    if (error.code === 11000) {
+      return response.status(400).send("Tên đăng nhập đã tồn tại.");
+    }
     response.status(500).send("Không thể đăng ký tài khoản.");
   }
 });

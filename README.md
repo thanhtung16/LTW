@@ -1,4 +1,4 @@
-# Final Project – Ứng dụng chia sẻ ảnh
+# Bài cuối kỳ – Ứng dụng chia sẻ ảnh
 
 Ứng dụng gồm [giao diện React](photo-sharing-v1/src/) và [máy chủ Express](photo-sharing-server/) dùng MongoDB. Các chức năng của Lab 1 và Lab 2 chạy chung trong bản Final.
 

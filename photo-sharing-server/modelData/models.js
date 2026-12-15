@@ -1,112 +1,64 @@
-/**
- * Model data for Project 5 - the photo sharing site.
- * This module returns an object called models with the following
- * functions:
- *
- * models.userListModel() - A function that returns the list of users on
- * the system. The list is returned as an array of objects containing:
- *   _id (string)         - The ID of the user.
- *   first_name (string)  - The first name of the user.
- *   last_name (string)   - The last name of the user.
- *   location (string)    - The location of the user.
- *   description (string) - A brief user description.
- *   occupation (string)  - The occupation of the user.
- *
- * models.userModel() - A function that returns the info of the specified
- * user. Called with an user ID (id), the function returns n object containing:
- *   _id (string)         - The ID of the user.
- *   first_name (string)  - The first name of the user.
- *   last_name (string)   - The last name of the user.
- *   location (string)    - The location of the user.
- *   description (string) - A brief user description.
- *   occupation (string)  - The occupation of the user.
- *
- * models.photoOfUserModel() - A function that returns the photos belong to
- * the specified user. Called with an user ID (id), the function returns an
- * object containing:
- *   _id (string)         - The ID of the photo
- *   date_time (date)     - The date and time the picture was taken in ISO
- *                          format.
- *   file_name (string)   - The file name in the image directory of the picture.
- *   user_id (string)     - The user id of the picture's owner.
- *   comments ([objects]) - An array of Comments with the properties:
- *       _id (string)       - The ID of the comment.
- *       date_time (date)   - The date the comment was made in ISO format.
- *       comment (string)   - The text of the comment.
- *       user: (object)     - The user who made the comment.
- *       photo_id: (string) - The ID of the photo the comment belongs to.
- *
- * models.schemaModel() - A function that returns the test info from the
- * fake schema. The function returns an object containing:
- *   _id (string)           - The ID of the schema.
- *   __v (number)           - The version number.
- *   load_date_time (date)  - The date the schema was made in ISO format.
- */
-
+// Dữ liệu mẫu để nạp vào MongoDB bằng dbLoad.js.
 const schemaInfo = {
   load_date_time: "Fri Apr 29 2016 01:45:15 GMT-0700 (PDT)",
   __v: 0,
   _id: "57231f1b30e4351f4e9f4bf6",
 };
 
-// Create init users.
+// Người dùng mẫu
 
 const im = {
   _id: "57231f1a30e4351f4e9f4bd7",
   first_name: "Ian",
   last_name: "Malcolm",
   location: "Austin, TX",
-  description: "Should've stayed in the car.",
-  occupation: "Mathematician",
+  description: "Lẽ ra mình nên ở yên trong xe.",
+  occupation: "Nhà toán học",
 };
 const er = {
   _id: "57231f1a30e4351f4e9f4bd8",
   first_name: "Ellen",
   last_name: "Ripley",
   location: "Nostromo",
-  description: "Lvl 6 rating. Pilot.",
-  occupation: "Warrant Officer",
+  description: "Mình là phi công bậc 6.",
+  occupation: "Chuẩn úy",
 };
 const pt = {
   _id: "57231f1a30e4351f4e9f4bd9",
   first_name: "Peregrin",
   last_name: "Took",
   location: "Gondor",
-  description:
-    "Home is behind, the world ahead... " +
-    "And there are many paths to tread. Through shadow, to the edge of night, " +
-    "until the stars are all alight... Mist and shadow, cloud and shade, " +
-    "all shall fade... all... shall... fade... ",
-  occupation: "Thain",
+  description: "Quê nhà ở phía sau, cả thế giới ở phía trước. Còn bao con đường phải đi qua, từ bóng tối đến tận cùng màn đêm, cho tới khi muôn vì sao bừng sáng. Rồi sương mù, mây và bóng tối cũng sẽ tan dần…",
+  occupation: "Thủ lĩnh",
 };
 const rk = {
   _id: "57231f1a30e4351f4e9f4bda",
   first_name: "Rey",
   last_name: "Kenobi",
   location: "D'Qar",
-  description: "Excited to be here!",
-  occupation: "Rebel",
+  description: "Rất vui được có mặt ở đây!",
+  occupation: "Thành viên quân kháng chiến",
 };
 const al = {
   _id: "57231f1a30e4351f4e9f4bdb",
   first_name: "April",
   last_name: "Ludgate",
   location: "Pawnee, IN",
-  description: "Witch",
-  occupation: "Animal Control",
+  description: "Mình là phù thủy.",
+  occupation: "Nhân viên quản lý động vật",
 };
 const jo = {
   _id: "57231f1a30e4351f4e9f4bdc",
   first_name: "John",
   last_name: "Ousterhout",
   location: "Stanford, CA",
-  description: "<i>CS142!</i>",
-  occupation: "Professor",
+  description: "Mình dạy môn CS142.",
+  occupation: "Giáo sư",
 };
 
 const users = [im, er, pt, rk, al, jo];
 
-// Create initial photos.
+// Ảnh mẫu
 const photo1 = {
   _id: "57231f1a30e4351f4e9f4bdd",
   date_time: "2012-08-30 10:44:23",
@@ -195,13 +147,11 @@ const photos = [
   photo12,
 ];
 
-// Create initial comments.
+// Bình luận mẫu
 const comment1 = {
   _id: "57231f1a30e4351f4e9f4be9",
   date_time: "2012-09-02 14:01:00",
-  comment:
-    "Learning new programming languages is hard... " +
-    "it's so easy to forget a </div>!",
+  comment: "Học ngôn ngữ lập trình mới khó thật, mình cứ quên thẻ đóng </div> suốt!",
   user: jo,
   photo_id: photo1._id,
 };
@@ -209,10 +159,7 @@ const comment1 = {
 const comment2 = {
   _id: "57231f1a30e4351f4e9f4bea",
   date_time: "2013-09-06 14:02:00",
-  comment:
-    "This is another comment, with a bit more text; " +
-    "if the text gets long enough, does it wrap properly " +
-    "from line to line?",
+  comment: "Mình thử viết một bình luận dài hơn một chút. Nếu viết dài đến hết dòng thì phần chữ còn lại có tự xuống dòng không nhỉ?",
   user: jo,
   photo_id: photo1._id,
 };
@@ -220,9 +167,7 @@ const comment2 = {
 const comment3 = {
   _id: "57231f1a30e4351f4e9f4beb",
   date_time: "2013-09-08 14:06:00",
-  comment:
-    "If you see this text in <b>boldface</b> " +
-    "then HTML escaping isn't working properly.",
+  comment: "Nếu bạn thấy chữ <b>in đậm</b> hiện lên đậm hơn các chữ khác thì trang đang xử lý thẻ HTML chưa đúng.",
   user: jo,
   photo_id: photo1._id,
 };
@@ -230,12 +175,7 @@ const comment3 = {
 const comment4 = {
   _id: "57231f1a30e4351f4e9f4bec",
   date_time: "2009-09-14 18:07:00",
-  comment:
-    "If there is one thing the history of evolution has" +
-    " taught us it's that life will not be contained. Life breaks " +
-    "free, it expands to new territories and crashes through " +
-    "barriers, painfully, maybe even dangerously, but, uh... well, " +
-    "there it is. Life finds a way.",
+  comment: "Quá trình tiến hóa cho ta thấy rằng không gì có thể kìm hãm sự sống. Dù phải vượt qua bao trở ngại và nguy hiểm, sự sống vẫn luôn tìm được lối đi.",
   user: im,
   photo_id: photo2._id,
 };
@@ -243,8 +183,7 @@ const comment4 = {
 const comment5 = {
   _id: "57231f1a30e4351f4e9f4bed",
   date_time: "2013-11-28 17:45:13",
-  comment:
-    "Back from my trip. Did IQs just... drop sharply while I was " + "away?",
+  comment: "Mình vừa đi xa về. Sao tự nhiên thấy mọi người ngơ ngác thế nhỉ?",
   user: er,
   photo_id: photo5._id,
 };
@@ -252,9 +191,7 @@ const comment5 = {
 const comment6 = {
   _id: "57231f1a30e4351f4e9f4bee",
   date_time: "2013-11-02 14:07:00",
-  comment:
-    "Hey Rey, great form. Love what " +
-    "you do with the scavenged tech, got any tips?",
+  comment: "Rey ơi, khéo tay quá! Bạn tận dụng đồ cũ hay thật đấy. Chỉ mình vài mẹo được không?",
   user: er,
   photo_id: photo7._id,
 };
@@ -262,9 +199,7 @@ const comment6 = {
 const comment7 = {
   _id: "57231f1a30e4351f4e9f4bef",
   date_time: "2013-11-02 14:09:15",
-  comment:
-    "Definitely! I love your work! I'm away on a trip at " +
-    "the moment, but let's meet up when I get back! :)",
+  comment: "Được chứ! Mình cũng thích những gì bạn làm lắm. Mình đang đi xa, khi nào về thì gặp nhau nhé!",
   user: rk,
   photo_id: photo7._id,
 };
@@ -272,7 +207,7 @@ const comment7 = {
 const comment8 = {
   _id: "57231f1a30e4351f4e9f4bf0",
   date_time: "2010-09-06 13:59:33",
-  comment: "Made a new friend today! Well, they followed me " + "home, anyway.",
+  comment: "Hôm nay mình có bạn mới! Đúng hơn là bạn ấy tự đi theo mình về nhà.",
   user: rk,
   photo_id: photo8._id,
 };
@@ -280,10 +215,7 @@ const comment8 = {
 const comment9 = {
   _id: "57231f1a30e4351f4e9f4bf1",
   date_time: "2008-10-16 18:04:55",
-  comment:
-    "Wouldn't get anywhere without this beauty! " +
-    "Completely built from scraps by hand, but she goes at top " +
-    "speeds that'll rival any First Order piece of junk.",
+  comment: "Thiếu chiếc xe này thì mình chẳng đi đâu được! Mình tự ráp nó từ đồ cũ mà nó chạy nhanh chẳng kém xe của phe Đế chế Thứ nhất.",
   user: rk,
   photo_id: photo12._id,
 };
@@ -291,7 +223,7 @@ const comment9 = {
 const comment10 = {
   _id: "57231f1a30e4351f4e9f4bf2",
   date_time: "2013-12-04 13:12:00",
-  comment: "What do you mean you haven't heard of second " + "breakfast?",
+  comment: "Ý bạn là bạn chưa bao giờ nghe đến bữa sáng thứ hai à?",
   user: pt,
   photo_id: photo10._id,
 };
@@ -299,9 +231,7 @@ const comment10 = {
 const comment11 = {
   _id: "57231f1a30e4351f4e9f4bf3",
   date_time: "2013-09-04 10:14:32",
-  comment:
-    "Beautiful yet cold and aloof. Loner. Does not obey, " +
-    "occasionally chooses to cooperate. ",
+  comment: "Đẹp nhưng lạnh lùng, thích ở một mình. Chẳng chịu nghe lời ai, thỉnh thoảng mới chịu hợp tác.",
   user: al,
   photo_id: photo11._id,
 };
@@ -309,7 +239,7 @@ const comment11 = {
 const comment12 = {
   _id: "57231f1a30e4351f4e9f4bf4",
   date_time: "2016-01-04 2:00:01",
-  comment: "Which one are you?",
+  comment: "Trong ảnh bạn là người nào thế?",
   user: al,
   photo_id: photo9._id,
 };
@@ -317,7 +247,7 @@ const comment12 = {
 const comment13 = {
   _id: "57231f1a30e4351f4e9f4bf5",
   date_time: "2016-01-04 2:04:01",
-  comment: "The tall one.",
+  comment: "Mình là người cao ấy.",
   user: pt,
   photo_id: photo9._id,
 };
@@ -338,45 +268,46 @@ const comments = [
   comment13,
 ];
 
-comments.forEach(function (comment) {
-  const photo = photos.filter(function (photo) {
-    return photo._id === comment.photo_id;
-  })[0]; // Only one match. Return the content of the match inside the array
-
-  if (!photo.comments) {
-    photo.comments = [];
+// Mỗi ảnh có một danh sách bình luận riêng.
+for (const photo of photos) {
+  photo.comments = [];
+  for (const comment of comments) {
+    if (comment.photo_id === photo._id) {
+      photo.comments.push(comment);
+    }
   }
-  photo.comments.push(comment);
-});
+}
 
-const userListModel = function () {
+function userListModel() {
   return users;
-};
+}
 
-const userModel = function (userId) {
-  for (let i = 0; i < users.length; i++) {
-    if (users[i]._id === userId) {
-      return users[i];
+function userModel(userId) {
+  for (const user of users) {
+    if (user._id === userId) {
+      return user;
     }
   }
   return null;
-};
+}
 
-const photoOfUserModel = function (userId) {
-  return photos.filter(function (photo) {
-    return photo.user_id === userId;
-  });
-};
+function photoOfUserModel(userId) {
+  const result = [];
+  for (const photo of photos) {
+    if (photo.user_id === userId) {
+      result.push(photo);
+    }
+  }
+  return result;
+}
 
-const schemaModel = function () {
+function schemaModel() {
   return schemaInfo;
-};
+}
 
-const models = {
+module.exports = {
   userListModel: userListModel,
   userModel: userModel,
   photoOfUserModel: photoOfUserModel,
   schemaInfo: schemaModel,
 };
-
-module.exports = models;

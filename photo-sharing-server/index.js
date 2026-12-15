@@ -20,13 +20,18 @@ app.use(session({
   resave: false,
   saveUninitialized: false,
 }));
+
+// Đăng nhập thành công thì lưu mã người dùng vào phiên.
 app.post("/admin/login", async (request, response) => {
   try {
     const body = request.body || {};
-    const login_name = typeof body.login_name === "string" ? body.login_name.trim().toLowerCase() : "";
-    const password = typeof body.password === "string" ? body.password : "";
-    const user = await User.findOne({ login_name }).select("+password");
-    if (!user || !checkPassword(password, user.password)) {
+    if (typeof body.login_name !== "string" || typeof body.password !== "string") {
+      return response.status(400).send("Vui lòng nhập tên đăng nhập và mật khẩu.");
+    }
+
+    const loginName = body.login_name.trim().toLowerCase();
+    const user = await User.findOne({ login_name: loginName }).select("+password");
+    if (!user || !checkPassword(body.password, user.password)) {
       return response.status(400).send("Tên đăng nhập hoặc mật khẩu không đúng.");
     }
     request.session.userId = String(user._id);
@@ -53,6 +58,7 @@ app.use((request, response, next) => {
 });
 app.use("/images", express.static(path.join(__dirname, "images")));
 
+// Khi tải lại trang, trả về người đang đăng nhập.
 app.get("/admin/session", async (request, response) => {
   const user = await User.findById(request.session.userId, "_id first_name last_name");
   if (!user) return response.status(401).send("Vui lòng đăng nhập.");
@@ -64,15 +70,27 @@ app.get("/test/info", async (request, response) => {
 });
 app.use("/photosOfUser", PhotoRouter);
 
+// Tìm ảnh, thêm bình luận vào mảng comments rồi lưu lại.
 app.post("/commentsOfPhoto/:photo_id", async (request, response) => {
   try {
     const body = request.body || {};
-    const comment = typeof body.comment === "string" ? body.comment.trim() : "";
-    if (!comment) return response.status(400).send("Bình luận không được để trống.");
-    if (!mongoose.isValidObjectId(request.params.photo_id)) return response.status(400).send("Mã ảnh không hợp lệ.");
-    const photo = await Photo.findById(request.params.photo_id);
-    if (!photo) return response.status(400).send("Không tìm thấy ảnh.");
-    photo.comments.push({ comment, user_id: request.session.userId, date_time: new Date() });
+    if (typeof body.comment !== "string" || !body.comment.trim()) {
+      return response.status(400).send("Bình luận không được để trống.");
+    }
+
+    const photoId = request.params.photo_id;
+    if (!mongoose.isValidObjectId(photoId)) {
+      return response.status(400).send("Mã ảnh không hợp lệ.");
+    }
+    const photo = await Photo.findById(photoId);
+    if (!photo) {
+      return response.status(400).send("Không tìm thấy ảnh.");
+    }
+
+    photo.comments.push({
+      comment: body.comment.trim(),
+      user_id: request.session.userId,
+    });
     await photo.save();
     response.json(photo.comments[photo.comments.length - 1]);
   } catch (error) {
@@ -80,10 +98,14 @@ app.post("/commentsOfPhoto/:photo_id", async (request, response) => {
   }
 });
 
+// Lưu ảnh vào thư mục images. Đổi tên để hai ảnh trùng tên không ghi đè nhau.
 const upload = multer({
   storage: multer.diskStorage({
     destination: path.join(__dirname, "images"),
-    filename: (request, file, done) => done(null, `${randomUUID()}${path.extname(file.originalname).toLowerCase()}`),
+    filename: (request, file, done) => {
+      const extension = path.extname(file.originalname).toLowerCase();
+      done(null, randomUUID() + extension);
+    },
   }),
   limits: { fileSize: 10 * 1024 * 1024 },
   fileFilter: (request, file, done) => done(null, file.mimetype.startsWith("image/")),
@@ -111,8 +133,11 @@ app.post("/photos/new", (request, response) => {
 app.get("/", (request, response) => response.json({ message: "Ứng dụng chia sẻ ảnh" }));
 
 if (require.main === module) {
+  const port = process.env.PORT || 8081;
   dbConnect().then(() => {
-    app.listen(process.env.PORT || 8081, () => console.log(`Máy chủ đang chạy ở cổng ${process.env.PORT || 8081}`));
+    app.listen(port, () => {
+      console.log("Máy chủ đang chạy ở cổng " + port);
+    });
   }).catch((error) => {
     console.error("Không thể khởi động máy chủ", error);
     process.exit(1);

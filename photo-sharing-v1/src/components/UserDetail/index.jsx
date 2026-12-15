@@ -8,13 +8,14 @@ function UserDetail({ setTitle }) {
   const [user, setUser] = useState(null);
   const [error, setError] = useState("");
 
+  // Khi chọn người khác, userId thay đổi nên cần lấy lại thông tin.
   useEffect(() => {
     setUser(null);
     setError("");
-    fetchModel(`/user/${userId}`)
+    fetchModel("/user/" + userId)
       .then((data) => {
         setUser(data);
-        setTitle(`${data.first_name} ${data.last_name}`);
+        setTitle(data.first_name + " " + data.last_name);
       })
       .catch((problem) => setError(problem.message));
   }, [userId, setTitle]);
@@ -25,10 +26,10 @@ function UserDetail({ setTitle }) {
   return (
     <div className="user-detail">
       <h2>{user.first_name} {user.last_name}</h2>
-      <p><b>Địa điểm:</b> {user.location || "—"}</p>
-      <p><b>Nghề nghiệp:</b> {user.occupation || "—"}</p>
-      <p><b>Giới thiệu:</b> {user.description || "—"}</p>
-      <Link className="button" to={`/photos/${user._id}`}>Xem ảnh</Link>
+      <p><b>Địa điểm:</b> {user.location || "Chưa cập nhật"}</p>
+      <p><b>Nghề nghiệp:</b> {user.occupation || "Chưa cập nhật"}</p>
+      <p><b>Giới thiệu:</b> {user.description || "Chưa cập nhật"}</p>
+      <Link className="button" to={"/photos/" + user._id}>Xem ảnh</Link>
     </div>
   );
 }

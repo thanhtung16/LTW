@@ -14,7 +14,6 @@
 .photo-card .date { color: #666; font-size: 14px; }
 .photo-comment { border-top: 1px solid #eee; padding: 10px 0; }
 .photo-comment p { margin: 5px 0; }
-.photo-comment small { color: #666; }
 .comment-form { display: flex; gap: 8px; margin-top: 15px; }
 .comment-form input { flex: 1; }
 @media (max-width: 600px) {

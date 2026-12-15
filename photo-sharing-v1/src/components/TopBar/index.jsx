@@ -2,25 +2,30 @@ import React from "react";
 import "./styles.css";
 
 function TopBar({ currentUser, title, onLogout, onUpload }) {
+  function handleFile(event) {
+    const file = event.target.files[0];
+    if (file) {
+      onUpload(file);
+      event.target.value = "";
+    }
+  }
+
   return (
-    <header className="topbar">
-      <strong>Tùng</strong>
+    <div className="topbar">
+      <b>Tùng</b>
       <span className="topbar-title">{title}</span>
-      {currentUser ? (
+      {!currentUser && <span>Vui lòng đăng nhập</span>}
+      {currentUser && (
         <div className="topbar-actions">
           <span>Xin chào, {currentUser.first_name}</span>
           <label className="button">
             Thêm ảnh
-            <input type="file" accept="image/*" hidden
-              onChange={(event) => {
-                if (event.target.files[0]) onUpload(event.target.files[0]);
-                event.target.value = "";
-              }} />
+            <input type="file" accept="image/*" hidden onChange={handleFile} />
           </label>
-          <button type="button" onClick={onLogout}>Đăng xuất</button>
+          <button onClick={onLogout}>Đăng xuất</button>
         </div>
-      ) : <span>Vui lòng đăng nhập</span>}
-    </header>
+      )}
+    </div>
   );
 }
 

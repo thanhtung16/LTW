@@ -39,6 +39,7 @@ input {
   font: inherit;
 }
 .login-register { max-width: 650px; margin: auto; }
+.divider { border-top: 1px solid #bbb; }
 .login-register form { margin: 20px 0; }
 .login-register form > label { display: block; max-width: 300px; margin: 12px 0; }
 .login-register label { font-weight: 500; }
