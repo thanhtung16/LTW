@@ -1,5 +1,5 @@
 {
-  "name": "Bài cuối kỳ - Chia sẻ ảnh",
+  "name": "Photo Sharing Final",
   "dockerComposeFile": "docker-compose.yml",
   "service": "app",
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",

@@ -19,7 +19,7 @@ function UserPhotos({ setTitle, refreshKey }) {
         const user = await fetchModel("/user/" + userId);
         const fullName = user.first_name + " " + user.last_name;
         setName(fullName);
-        setTitle("Ảnh của " + fullName);
+        setTitle("Photos of " + fullName);
 
         const data = await fetchModel("/photosOfUser/" + userId);
         setPhotos(data);
@@ -40,16 +40,16 @@ function UserPhotos({ setTitle, refreshKey }) {
   }
 
   if (loading) {
-    return <p>Đang tải...</p>;
+    return <p>Loading...</p>;
   }
   if (error) {
     return <span>{error}</span>;
   }
 
   return (
-    <div id="anh">
-      <h2>Ảnh của {name}</h2>
-      {photos.length === 0 && <p>Chưa có ảnh.</p>}
+    <div id="userPhotos">
+      <h2>Photos of {name}</h2>
+      {photos.length === 0 && <p>No photos yet.</p>}
       {photos.map((photo) => (
         <PhotoCard key={photo._id} photo={photo} name={name} onComment={addComment} />
       ))}
@@ -75,15 +75,15 @@ function PhotoCard({ photo, name, onComment }) {
 
   return (
     <div>
-      <img src={"/images/" + photo.file_name} alt={"Ảnh của " + name} />
-      <p>Đăng lúc {new Date(photo.date_time).toLocaleString("vi-VN")}</p>
+      <img src={"/images/" + photo.file_name} alt={"Photo by " + name} />
+      <p>Posted on {new Date(photo.date_time).toLocaleString("en-US")}</p>
 
-      <h3>Bình luận</h3>
-      {photo.comments.length === 0 && <p>Chưa có bình luận.</p>}
+      <h3>Comments</h3>
+      {photo.comments.length === 0 && <p>No comments yet.</p>}
       <ul>
         {photo.comments.map((item) => (
           <li key={item._id}>
-            <p>{new Date(item.date_time).toLocaleString("vi-VN")}</p>
+            <p>{new Date(item.date_time).toLocaleString("en-US")}</p>
             {item.user && (
               <Link to={"/users/" + item.user._id}>
                 {item.user.first_name} {item.user.last_name}
@@ -97,12 +97,12 @@ function PhotoCard({ photo, name, onComment }) {
       {error && <span>{error}</span>}
       <form onSubmit={submitComment}>
         <input
-          aria-label="Thêm bình luận"
-          placeholder="Viết bình luận"
+          aria-label="Add a comment"
+          placeholder="Write a comment"
           value={comment}
           onChange={(event) => setComment(event.target.value)}
         />
-        <button type="submit" disabled={!comment.trim()}>Đăng</button>
+        <button type="submit" disabled={!comment.trim()}>Post</button>
       </form>
     </div>
   );

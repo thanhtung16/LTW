@@ -6,7 +6,7 @@ const router = express.Router();
 
 function requireLogin(request, response, next) {
   if (!request.session.userId) {
-    return response.status(401).send("Vui lòng đăng nhập.");
+    return response.status(401).send("Please log in.");
   }
   next();
 }
@@ -17,7 +17,7 @@ router.get("/list", requireLogin, async (request, response) => {
     const users = await User.find({}, "_id first_name last_name").sort({ first_name: 1 });
     response.json(users);
   } catch (error) {
-    response.status(500).send("Không thể tải danh sách người dùng.");
+    response.status(500).send("Could not load the user list.");
   }
 });
 
@@ -25,13 +25,13 @@ router.get("/list", requireLogin, async (request, response) => {
 router.get("/:id", requireLogin, async (request, response) => {
   try {
     if (!mongoose.isValidObjectId(request.params.id)) {
-      return response.status(400).send("Mã người dùng không hợp lệ.");
+      return response.status(400).send("Invalid user ID.");
     }
     const user = await User.findById(request.params.id, "_id first_name last_name location description occupation");
-    if (!user) return response.status(400).send("Không tìm thấy người dùng.");
+    if (!user) return response.status(400).send("User not found.");
     response.json(user);
   } catch (error) {
-    response.status(500).send("Không thể tải thông tin người dùng.");
+    response.status(500).send("Could not load the user profile.");
   }
 });
 
@@ -52,21 +52,21 @@ router.post("/", async (request, response) => {
     const lastName = cleanText(data.last_name);
 
     if (!loginName) {
-      return response.status(400).send("Vui lòng nhập tên đăng nhập.");
+      return response.status(400).send("Please enter a login name.");
     }
     if (!firstName) {
-      return response.status(400).send("Vui lòng nhập tên.");
+      return response.status(400).send("Please enter your first name.");
     }
     if (!lastName) {
-      return response.status(400).send("Vui lòng nhập họ.");
+      return response.status(400).send("Please enter your last name.");
     }
     if (!cleanText(data.password)) {
-      return response.status(400).send("Vui lòng nhập mật khẩu.");
+      return response.status(400).send("Please enter a password.");
     }
 
     const existingUser = await User.exists({ login_name: loginName });
     if (existingUser) {
-      return response.status(400).send("Tên đăng nhập đã tồn tại.");
+      return response.status(400).send("That login name is already taken.");
     }
 
     const user = await User.create({
@@ -87,9 +87,9 @@ router.post("/", async (request, response) => {
   } catch (error) {
     // MongoDB báo lỗi 11000 nếu hai người cùng đăng ký một tên.
     if (error.code === 11000) {
-      return response.status(400).send("Tên đăng nhập đã tồn tại.");
+      return response.status(400).send("That login name is already taken.");
     }
-    response.status(500).send("Không thể đăng ký tài khoản.");
+    response.status(500).send("Could not create the account.");
   }
 });
 

@@ -1,5 +1,5 @@
-#danhSach h2 { margin-top: 0; }
-#danhSach ul { padding: 0; list-style: none; }
-#danhSach li { padding: 9px 0; border-bottom: 1px solid #eee; }
-#danhSach a { color: #1976d2; text-decoration: none; }
-#danhSach a:hover { text-decoration: underline; }
+#userList h2 { margin-top: 0; }
+#userList ul { padding: 0; list-style: none; }
+#userList li { padding: 9px 0; border-bottom: 1px solid #eee; }
+#userList a { color: #1976d2; text-decoration: none; }
+#userList a:hover { text-decoration: underline; }

@@ -8,11 +8,11 @@ router.get("/:id", async (request, response) => {
   try {
     const userId = request.params.id;
     if (!mongoose.isValidObjectId(userId)) {
-      return response.status(400).send("Không tìm thấy người dùng.");
+      return response.status(400).send("User not found.");
     }
     const owner = await User.exists({ _id: userId });
     if (!owner) {
-      return response.status(400).send("Không tìm thấy người dùng.");
+      return response.status(400).send("User not found.");
     }
 
     // Lấy ảnh mới nhất trước.
@@ -42,7 +42,7 @@ router.get("/:id", async (request, response) => {
 
     response.json(result);
   } catch (error) {
-    response.status(500).send("Không thể tải ảnh.");
+    response.status(500).send("Could not load photos.");
   }
 });
 

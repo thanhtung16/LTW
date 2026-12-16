@@ -24,7 +24,7 @@ function LoginRegister({ onLogin }) {
     setError("");
     setMessage("");
     if (!loginName.trim() || !loginPassword.trim()) {
-      setError("Vui lòng nhập tên đăng nhập và mật khẩu.");
+      setError("Please enter your login name and password.");
       return;
     }
     try {
@@ -43,23 +43,23 @@ function LoginRegister({ onLogin }) {
     setError("");
     setMessage("");
     if (!username.trim()) {
-      setError("Vui lòng nhập tên đăng nhập.");
+      setError("Please enter a login name.");
       return;
     }
     if (!firstName.trim()) {
-      setError("Vui lòng nhập tên.");
+      setError("Please enter your first name.");
       return;
     }
     if (!lastName.trim()) {
-      setError("Vui lòng nhập họ.");
+      setError("Please enter your last name.");
       return;
     }
     if (!password.trim()) {
-      setError("Vui lòng nhập mật khẩu.");
+      setError("Please enter a password.");
       return;
     }
     if (password !== confirmPassword) {
-      setError("Mật khẩu nhập lại không khớp.");
+      setError("Passwords do not match.");
       return;
     }
     try {
@@ -72,7 +72,7 @@ function LoginRegister({ onLogin }) {
         description: description,
         occupation: occupation,
       });
-      setMessage("Đăng ký thành công. Bạn có thể đăng nhập.");
+      setMessage("Registration successful. You can now log in.");
       setUsername("");
       setFirstName("");
       setLastName("");
@@ -87,51 +87,51 @@ function LoginRegister({ onLogin }) {
   }
 
   return (
-    <div id="taiKhoan">
-      <h2>Chào mừng đến với ứng dụng chia sẻ ảnh</h2>
+    <div id="loginRegister">
+      <h2>Welcome to Photo Sharing</h2>
       {error && <span>{error}</span>}
-      {message && <p id="thanhCong">{message}</p>}
+      {message && <p id="success">{message}</p>}
 
-      <form id="dangNhap" onSubmit={login}>
-        <h3>Đăng nhập</h3>
-        <label>Tên đăng nhập
+      <form id="login" onSubmit={login}>
+        <h3>Login</h3>
+        <label>Login Name
           <input value={loginName} onChange={(event) => setLoginName(event.target.value)} />
         </label>
-        <label>Mật khẩu
+        <label>Password
           <input type="password" value={loginPassword} onChange={(event) => setLoginPassword(event.target.value)} />
         </label>
-        <button type="submit">Đăng nhập</button>
+        <button type="submit">Login</button>
       </form>
 
-      <form id="dangKy" onSubmit={register}>
-        <h3>Đăng ký</h3>
-        <div id="oDangKy">
-          <label>Tên đăng nhập
+      <form id="register" onSubmit={register}>
+        <h3>Register</h3>
+        <div id="registerFields">
+          <label>Login Name
             <input value={username} onChange={(event) => setUsername(event.target.value)} />
           </label>
-          <label>Tên
+          <label>First Name
             <input value={firstName} onChange={(event) => setFirstName(event.target.value)} />
           </label>
-          <label>Họ
+          <label>Last Name
             <input value={lastName} onChange={(event) => setLastName(event.target.value)} />
           </label>
-          <label>Địa điểm
+          <label>Location
             <input value={location} onChange={(event) => setLocation(event.target.value)} />
           </label>
-          <label>Nghề nghiệp
+          <label>Occupation
             <input value={occupation} onChange={(event) => setOccupation(event.target.value)} />
           </label>
-          <label>Giới thiệu
+          <label>Description
             <input value={description} onChange={(event) => setDescription(event.target.value)} />
           </label>
-          <label>Mật khẩu
+          <label>Password
             <input type="password" value={password} onChange={(event) => setPassword(event.target.value)} />
           </label>
-          <label>Nhập lại mật khẩu
+          <label>Confirm Password
             <input type="password" value={confirmPassword} onChange={(event) => setConfirmPassword(event.target.value)} />
           </label>
         </div>
-        <button type="submit">Đăng ký</button>
+        <button type="submit">Register Me</button>
       </form>
     </div>
   );

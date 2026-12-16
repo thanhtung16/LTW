@@ -4,15 +4,15 @@ async function fetchModel(url, options = {}) {
   try {
     response = await fetch(url, options);
   } catch (error) {
-    throw new Error("Không kết nối được với máy chủ.");
+    throw new Error("Cannot connect to the server.");
   }
 
   if (!response.ok) {
     const message = await response.text();
     if (message.startsWith("Proxy error")) {
-      throw new Error("Không kết nối được với máy chủ. Hãy kiểm tra cổng 8081.");
+      throw new Error("Cannot connect to the server. Check that it is running on port 8081.");
     }
-    throw new Error(message || "Không thể lấy dữ liệu.");
+    throw new Error(message || "Could not load data.");
   }
   return response.json();
 }

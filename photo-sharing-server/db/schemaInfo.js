@@ -6,4 +6,8 @@ const schemaInfo = new mongoose.Schema({
   load_date_time: { type: Date, default: Date.now },
 });
 
-module.exports = mongoose.model("SchemaInfo", schemaInfo);
+// Tạo model SchemaInfo.
+const SchemaInfo = mongoose.model("SchemaInfo", schemaInfo);
+
+// Xuất model để các tệp khác sử dụng.
+module.exports = SchemaInfo;

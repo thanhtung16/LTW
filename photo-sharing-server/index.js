@@ -26,34 +26,34 @@ app.post("/admin/login", async (request, response) => {
   try {
     const body = request.body || {};
     if (typeof body.login_name !== "string" || typeof body.password !== "string") {
-      return response.status(400).send("Vui lòng nhập tên đăng nhập và mật khẩu.");
+      return response.status(400).send("Please enter your login name and password.");
     }
 
     const loginName = body.login_name.trim().toLowerCase();
     const user = await User.findOne({ login_name: loginName }).select("+password");
     if (!user || !checkPassword(body.password, user.password)) {
-      return response.status(400).send("Tên đăng nhập hoặc mật khẩu không đúng.");
+      return response.status(400).send("Incorrect login name or password.");
     }
     request.session.userId = String(user._id);
     response.json({ _id: user._id, first_name: user.first_name, last_name: user.last_name });
   } catch (error) {
-    response.status(500).send("Không thể đăng nhập.");
+    response.status(500).send("Could not log in.");
   }
 });
 
 app.post("/admin/logout", (request, response) => {
-  if (!request.session.userId) return response.status(400).send("Bạn chưa đăng nhập.");
+  if (!request.session.userId) return response.status(400).send("You are not logged in.");
   request.session.destroy((error) => {
-    if (error) return response.status(500).send("Không thể đăng xuất.");
+    if (error) return response.status(500).send("Could not log out.");
     response.clearCookie("connect.sid");
-    response.json({ message: "Đã đăng xuất." });
+    response.json({ message: "Logged out." });
   });
 });
 
 // Cho phép đăng ký khi chưa đăng nhập. Các đường dẫn GET sẽ tự kiểm tra phiên.
 app.use("/user", UserRouter);
 app.use((request, response, next) => {
-  if (!request.session.userId) return response.status(401).send("Vui lòng đăng nhập.");
+  if (!request.session.userId) return response.status(401).send("Please log in.");
   next();
 });
 app.use("/images", express.static(path.join(__dirname, "images")));
@@ -61,7 +61,7 @@ app.use("/images", express.static(path.join(__dirname, "images")));
 // Khi tải lại trang, trả về người đang đăng nhập.
 app.get("/admin/session", async (request, response) => {
   const user = await User.findById(request.session.userId, "_id first_name last_name");
-  if (!user) return response.status(401).send("Vui lòng đăng nhập.");
+  if (!user) return response.status(401).send("Please log in.");
   response.json(user);
 });
 app.get("/test/info", async (request, response) => {
@@ -75,16 +75,16 @@ app.post("/commentsOfPhoto/:photo_id", async (request, response) => {
   try {
     const body = request.body || {};
     if (typeof body.comment !== "string" || !body.comment.trim()) {
-      return response.status(400).send("Bình luận không được để trống.");
+      return response.status(400).send("Comment cannot be empty.");
     }
 
     const photoId = request.params.photo_id;
     if (!mongoose.isValidObjectId(photoId)) {
-      return response.status(400).send("Mã ảnh không hợp lệ.");
+      return response.status(400).send("Invalid photo ID.");
     }
     const photo = await Photo.findById(photoId);
     if (!photo) {
-      return response.status(400).send("Không tìm thấy ảnh.");
+      return response.status(400).send("Photo not found.");
     }
 
     photo.comments.push({
@@ -94,7 +94,7 @@ app.post("/commentsOfPhoto/:photo_id", async (request, response) => {
     await photo.save();
     response.json(photo.comments[photo.comments.length - 1]);
   } catch (error) {
-    response.status(500).send("Không thể thêm bình luận.");
+    response.status(500).send("Could not post the comment.");
   }
 });
 
@@ -113,8 +113,8 @@ const upload = multer({
 
 app.post("/photos/new", (request, response) => {
   upload.single("uploadedphoto")(request, response, async (error) => {
-    if (error) return response.status(400).send("Tệp ảnh không hợp lệ hoặc quá lớn.");
-    if (!request.file) return response.status(400).send("Vui lòng chọn ảnh.");
+    if (error) return response.status(400).send("Select a valid image no larger than 10 MB.");
+    if (!request.file) return response.status(400).send("Please select a photo.");
     try {
       const photo = await Photo.create({
         file_name: request.file.filename,
@@ -125,21 +125,21 @@ app.post("/photos/new", (request, response) => {
       response.json({ _id: photo._id, file_name: photo.file_name });
     } catch (saveError) {
       fs.unlink(request.file.path, () => {});
-      response.status(500).send("Không thể lưu ảnh.");
+      response.status(500).send("Could not save the photo.");
     }
   });
 });
 
-app.get("/", (request, response) => response.json({ message: "Ứng dụng chia sẻ ảnh" }));
+app.get("/", (request, response) => response.json({ message: "Photo Sharing" }));
 
 if (require.main === module) {
   const port = process.env.PORT || 8081;
   dbConnect().then(() => {
     app.listen(port, () => {
-      console.log("Máy chủ đang chạy ở cổng " + port);
+      console.log("Server listening on port " + port);
     });
   }).catch((error) => {
-    console.error("Không thể khởi động máy chủ", error);
+    console.error("Could not start the server", error);
     process.exit(1);
   });
 }

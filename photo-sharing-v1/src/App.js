@@ -11,7 +11,7 @@ import fetchModel, { postModel } from "./lib/fetchModelData";
 function AppContent() {
   const [currentUser, setCurrentUser] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [title, setTitle] = useState("Chia sẻ ảnh");
+  const [title, setTitle] = useState("Photo Sharing");
   const [error, setError] = useState("");
   const [refreshKey, setRefreshKey] = useState(0);
   const location = useLocation();
@@ -35,7 +35,7 @@ function AppContent() {
       await postModel("/admin/logout", {});
       setCurrentUser(null);
       setError("");
-      setTitle("Chia sẻ ảnh");
+      setTitle("Photo Sharing");
       navigate("/login");
     } catch (problem) {
       setError(problem.message);
@@ -56,7 +56,7 @@ function AppContent() {
   }
 
   if (loading) {
-    return <p id="dangTai">Đang tải...</p>;
+    return <p id="loading">Loading...</p>;
   }
 
   if (!currentUser) {
@@ -66,8 +66,8 @@ function AppContent() {
 
     return (
       <div>
-        <TopBar title="Chia sẻ ảnh" />
-        <div id="trang">
+        <TopBar title="Photo Sharing" />
+        <div id="page">
           <LoginRegister onLogin={handleLogin} />
         </div>
       </div>
@@ -76,19 +76,19 @@ function AppContent() {
 
   let pageTitle = title;
   if (location.pathname === "/users") {
-    pageTitle = "Người dùng";
+    pageTitle = "Users";
   }
 
   return (
     <div>
       <TopBar currentUser={currentUser} title={pageTitle} onLogout={handleLogout} onUpload={handleUpload} />
-      <div id="trang">
+      <div id="page">
         {error && <span>{error}</span>}
-        <div id="boCuc">
+        <div id="layout">
           <UserList />
-          <div id="noiDung">
+          <div id="content">
             <Routes>
-              <Route path="/users" element={<p>Chọn một người để xem thông tin.</p>} />
+              <Route path="/users" element={<p>Select a user to view their profile.</p>} />
               <Route path="/users/:userId" element={<UserDetail setTitle={setTitle} />} />
               <Route path="/photos/:userId" element={<UserPhotos setTitle={setTitle} refreshKey={refreshKey} />} />
               <Route path="*" element={<Navigate to={"/users/" + currentUser._id} replace />} />

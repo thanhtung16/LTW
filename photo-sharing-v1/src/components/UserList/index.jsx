@@ -15,8 +15,8 @@ function UserList() {
   }, []);
 
   return (
-    <div id="danhSach">
-      <h2>Người dùng</h2>
+    <div id="userList">
+      <h2>Users</h2>
       {error && <span>{error}</span>}
       <ul>
         {users.map((user) => (

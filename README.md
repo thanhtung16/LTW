@@ -1,35 +1,39 @@
-# Bài cuối kỳ – Ứng dụng chia sẻ ảnh
+# Photo Sharing
 
-Ứng dụng gồm [giao diện React](photo-sharing-v1/src/) và [máy chủ Express](photo-sharing-server/) dùng MongoDB. Các chức năng của Lab 1 và Lab 2 chạy chung trong bản Final.
+The final project combines Lab 1 and Lab 2 with registration, login, comments and photo uploads.
 
-| Phần | Chức năng |
+| Part | Features |
 | --- | --- |
-| Lab 1 | Sau khi đăng nhập, mở `/users` để xem danh sách. Chọn một người để xem hồ sơ, ảnh và bình luận. Bấm tên tác giả bình luận để mở hồ sơ của họ. |
-| Lab 2 | Giao diện dùng [fetchModel](photo-sharing-v1/src/lib/fetchModelData.js) để đọc dữ liệu qua [API người dùng](photo-sharing-server/routes/UserRouter.js) và [API ảnh](photo-sharing-server/routes/PhotoRouter.js). |
-| Final | Đăng nhập, đăng xuất, bình luận dưới ảnh, tải ảnh lên và đăng ký tài khoản có mật khẩu. |
+| Lab 1 | Browse the user list, open profiles and view photos. Select a comment author's name to visit their profile. |
+| Lab 2 | [fetchModel](photo-sharing-v1/src/lib/fetchModelData.js) loads data from the [user routes](photo-sharing-server/routes/UserRouter.js) and [photo routes](photo-sharing-server/routes/PhotoRouter.js). Express and Mongoose handle requests and database queries. |
+| Final | Register with a password, log in, post comments, upload photos and log out. |
 
-## Chạy Final trên GitHub Codespaces
+## Run in GitHub Codespaces
 
-Chọn **Code → Codespaces** trên GitHub. Khi tạo Codespace mới, chờ `GitHub Codespaces: Configuration` cài xong thư viện và nạp dữ liệu mẫu. Mở hai cửa sổ dòng lệnh tại thư mục gốc.
+Select **Code → Codespaces** on GitHub. In a new Codespace, wait for setup to install dependencies and load sample data into the local MongoDB container.
 
-Chạy máy chủ ở cửa sổ thứ nhất.
+Open two terminals in the repository root. Start the server in the first terminal.
 
 ```sh
 npm --prefix photo-sharing-server start
 ```
 
-Chạy giao diện ở cửa sổ thứ hai.
+Start the React app in the second terminal.
 
 ```sh
 HOST=0.0.0.0 npm --prefix photo-sharing-v1 start
 ```
 
-Trong **Ports**, mở cổng **3000** ở tab trình duyệt riêng. Đăng nhập thử bằng `ian` với mật khẩu `password`. Các tài khoản mẫu khác gồm `ellen`, `peregrin`, `rey`, `april` và `john` cũng dùng mật khẩu này.
+Open port **3000** from the **Ports** tab in a separate browser tab.
 
-## Chạy Final trên máy cá nhân
+## Run locally
 
-1. Cài Node.js và bật MongoDB. Cơ sở dữ liệu mặc định là `photo-sharing`. Nếu cần đổi kết nối, tạo `photo-sharing-server/.env` theo `.env.example`.
-2. Trong `photo-sharing-server`, chạy `npm ci`. Với cơ sở dữ liệu mới, chạy `npm run load` một lần, sau đó chạy `npm start`.
-3. Trong `photo-sharing-v1`, chạy `npm ci` rồi `npm start`. Mở [trang ứng dụng](http://localhost:3000).
+1. Install Node.js and start MongoDB. The default database is `photo-sharing`. To use Atlas, create `photo-sharing-server/.env` from `.env.example` and set `DB_URL` to the connection string for your database.
+2. In `photo-sharing-server`, run `npm ci`. For a new, empty database, run `npm run load` once to add sample data. Then run `npm start`.
+3. In `photo-sharing-v1`, run `npm ci` and `npm start`. Visit [Photo Sharing](http://localhost:3000).
 
-**Lưu ý** — Lệnh `npm run load` xóa người dùng, ảnh và bình luận trong cơ sở dữ liệu đã chọn rồi nạp lại dữ liệu mẫu.
+**Warning** — `npm run load` deletes existing users, photos, comments and schema information in the selected database before loading sample data.
+
+## Sample accounts
+
+After loading the sample data, log in as `ian`, `ellen`, `peregrin`, `rey`, `april` or `john`. The sample password is `password`.

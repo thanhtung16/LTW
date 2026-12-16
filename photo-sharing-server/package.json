@@ -1,7 +1,7 @@
 {
   "name": "photo-sharing-server",
   "version": "1.0.0",
-  "description": "Máy chủ chia sẻ ảnh",
+  "description": "Photo Sharing Server",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",

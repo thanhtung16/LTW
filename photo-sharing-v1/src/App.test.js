@@ -1,17 +1,17 @@
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import App from "./App";
 
-test("hiển thị trang đăng nhập khi chưa có phiên", async () => {
+test("shows the login page when there is no active session", async () => {
   window.history.replaceState({}, "", "/users");
-  global.fetch = jest.fn().mockResolvedValue({ ok: false, text: async () => "Vui lòng đăng nhập" });
+  global.fetch = jest.fn().mockResolvedValue({ ok: false, text: async () => "Please Login" });
   render(<App />);
-  expect(await screen.findByText("Chào mừng đến với ứng dụng chia sẻ ảnh")).toBeInTheDocument();
-  expect(screen.getByRole("button", { name: "Đăng ký" })).toBeInTheDocument();
+  expect(await screen.findByText("Welcome to Photo Sharing")).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "Register Me" })).toBeInTheDocument();
   await waitFor(() => expect(window.location.pathname).toBe("/login"));
   expect(global.fetch).toHaveBeenCalledTimes(1);
 });
 
-test("từ danh sách mở hồ sơ, xem ảnh và tìm tác giả bình luận", async () => {
+test("opens a profile, views photos and follows a comment author", async () => {
   window.history.replaceState({}, "", "/users");
   const ian = { _id: "1", first_name: "Ian", last_name: "Malcolm" };
   const ellen = { _id: "2", first_name: "Ellen", last_name: "Ripley" };
@@ -22,15 +22,15 @@ test("từ danh sách mở hồ sơ, xem ảnh và tìm tác giả bình luận"
     "/user/2": ellen,
     "/photosOfUser/1": [{
       _id: "3", file_name: "malcolm1.jpg", date_time: "2026-01-01",
-      comments: [{ _id: "4", user: ellen, comment: "Ảnh đẹp!", date_time: "2026-01-02" }],
+      comments: [{ _id: "4", user: ellen, comment: "Great photo!", date_time: "2026-01-02" }],
     }],
   };
   global.fetch = jest.fn(async (url) => ({ ok: true, json: async () => data[url] }));
   render(<App />);
   fireEvent.click(await screen.findByRole("link", { name: "Ian Malcolm" }));
-  fireEvent.click(await screen.findByRole("link", { name: "Xem ảnh" }));
-  expect(await screen.findByAltText("Ảnh của Ian Malcolm")).toBeInTheDocument();
-  const comment = screen.getByText(/Ảnh đẹp!/);
+  fireEvent.click(await screen.findByRole("link", { name: "View Photos" }));
+  expect(await screen.findByAltText("Photo by Ian Malcolm")).toBeInTheDocument();
+  const comment = screen.getByText(/Great photo!/);
   fireEvent.click(within(comment).getByRole("link", { name: "Ellen Ripley" }));
   expect(await screen.findByRole("heading", { name: "Ellen Ripley" })).toBeInTheDocument();
 });

@@ -1,18 +1,29 @@
 const mongoose = require("mongoose");
 
-// user_id ở đây là mã của người viết bình luận.
+// Cấu trúc một bình luận.
 const commentSchema = new mongoose.Schema({
+  // Nội dung bình luận.
   comment: String,
+  // Thời điểm đăng bình luận.
   date_time: { type: Date, default: Date.now },
+  // Mã người viết bình luận.
   user_id: mongoose.Schema.Types.ObjectId,
 });
 
-// user_id ở đây là mã của người đăng ảnh.
+// Cấu trúc một ảnh.
 const photoSchema = new mongoose.Schema({
-  file_name: String,
+  // Tên tệp trong thư mục images.
+  file_name: { type: String },
+  // Thời điểm đăng ảnh.
   date_time: { type: Date, default: Date.now },
+  // Mã người đăng ảnh.
   user_id: mongoose.Schema.Types.ObjectId,
+  // Các bình luận dưới ảnh.
   comments: [commentSchema],
 });
 
-module.exports = mongoose.model("Photos", photoSchema);
+// Tạo model Photo dựa trên cấu trúc đã khai báo.
+const Photo = mongoose.model.Photos || mongoose.model("Photos", photoSchema);
+
+// Xuất model để các tệp khác sử dụng.
+module.exports = Photo;

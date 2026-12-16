@@ -21,15 +21,15 @@ function UserDetail({ setTitle }) {
   }, [userId, setTitle]);
 
   if (error) return <span>{error}</span>;
-  if (!user) return <p>Đang tải...</p>;
+  if (!user) return <p>Loading...</p>;
 
   return (
-    <div id="thongTin">
+    <div id="userDetail">
       <h2>{user.first_name} {user.last_name}</h2>
-      <p><b>Địa điểm:</b> {user.location || "Chưa cập nhật"}</p>
-      <p><b>Nghề nghiệp:</b> {user.occupation || "Chưa cập nhật"}</p>
-      <p><b>Giới thiệu:</b> {user.description || "Chưa cập nhật"}</p>
-      <Link to={"/photos/" + user._id}>Xem ảnh</Link>
+      <p><b>Location:</b> {user.location || "Not provided"}</p>
+      <p><b>Occupation:</b> {user.occupation || "Not provided"}</p>
+      <p><b>Description:</b> {user.description || "Not provided"}</p>
+      <Link to={"/photos/" + user._id}>View Photos</Link>
     </div>
   );
 }

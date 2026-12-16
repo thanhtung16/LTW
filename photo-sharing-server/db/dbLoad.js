@@ -33,7 +33,7 @@ async function dbLoad() {
     const photos = models.photoOfUserModel(user._id);
     for (const photo of photos) {
       const comments = [];
-      for (const item of photo.comments) {
+      for (const item of photo.comments || []) {
         comments.push({
           comment: item.comment,
           date_time: item.date_time,
@@ -50,12 +50,12 @@ async function dbLoad() {
   }
 
   await SchemaInfo.create({ version: "1.0" });
-  console.log("Đã nạp dữ liệu mẫu.");
+  console.log("Sample data loaded.");
 }
 
 dbLoad()
   .catch((error) => {
-    console.error("Không thể nạp dữ liệu.", error);
+    console.error("Could not load sample data.", error);
     process.exitCode = 1;
   })
   .finally(() => mongoose.disconnect());

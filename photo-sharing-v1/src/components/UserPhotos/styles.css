@@ -1,26 +1,26 @@
-#anh h2 { margin-top: 0; }
+#userPhotos h2 { margin-top: 0; }
 
 /* Mỗi ảnh nằm trong một div riêng. */
-#anh div {
+#userPhotos div {
   border: 1px solid #ddd;
   border-radius: 6px;
   padding: 16px;
   margin-bottom: 20px;
 }
-#anh img {
+#userPhotos img {
   display: block;
   max-width: 100%;
   max-height: 550px;
   margin: auto;
 }
-#anh p { color: #666; font-size: 14px; }
+#userPhotos p { color: #666; font-size: 14px; }
 
 /* Bình luận bên dưới mỗi ảnh */
-#anh ul { list-style: none; padding: 0; }
-#anh li { border-top: 1px solid #eee; padding: 10px 0; }
-#anh li p { margin: 5px 0; }
-#anh form { display: flex; gap: 8px; margin-top: 15px; }
-#anh input { flex: 1; }
+#userPhotos ul { list-style: none; padding: 0; }
+#userPhotos li { border-top: 1px solid #eee; padding: 10px 0; }
+#userPhotos li p { margin: 5px 0; }
+#userPhotos form { display: flex; gap: 8px; margin-top: 15px; }
+#userPhotos input { flex: 1; }
 @media (max-width: 600px) {
-  #anh form { flex-direction: column; }
+  #userPhotos form { flex-direction: column; }
 }
