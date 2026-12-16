@@ -27,11 +27,21 @@ test("opens a profile, views photos and follows a comment author", async () => {
     },
     "/user/1": ian,
     "/user/2": ellen,
+    "/user/1/comments": { user: ian, comments: [] },
+    "/user/2/comments": {
+      user: ellen,
+      comments: [{
+        _id: "4", comment: "Great photo!", date_time: "2026-01-02",
+        photo_id: "3", owner_id: "1", file_name: "malcolm1.jpg",
+      }],
+    },
+    "/photosOfUser/2": [],
     "/photosOfUser/1": [{
       _id: "3", file_name: "malcolm1.jpg", date_time: "2026-01-01",
       comments: [{ _id: "4", user: ellen, comment: "Great photo!", date_time: "2026-01-02" }],
     }],
   };
+  data["/photosOfUser/1?photoId=3"] = data["/photosOfUser/1"];
   global.fetch = jest.fn(async (url) => ({ ok: true, json: async () => data[url] }));
   render(<App />);
   fireEvent.click(await screen.findByRole("link", { name: "Ian Malcolm" }));
@@ -42,6 +52,21 @@ test("opens a profile, views photos and follows a comment author", async () => {
   const comment = screen.getByText(/Great photo!/);
   fireEvent.click(within(comment).getByRole("link", { name: "Ellen Ripley" }));
   expect(await screen.findByRole("heading", { name: "Ellen Ripley" })).toBeInTheDocument();
+
+  fireEvent.click(screen.getByRole("link", { name: "Photos uploaded: 0" }));
+  expect(await screen.findByText("No photos yet.")).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("link", { name: "Comments written: 0" }));
+  expect(await screen.findByText("Comments by Ian Malcolm (0)")).toBeInTheDocument();
+
+  fireEvent.click(screen.getByRole("link", { name: "Comments written: 1" }));
+  expect(await screen.findByText("Comments by Ellen Ripley (1)")).toBeInTheDocument();
+  fireEvent.click(screen.getByAltText("View original"));
+  expect(await screen.findByAltText("Photo by Ian Malcolm")).toBeInTheDocument();
+  expect(window.location.pathname).toBe("/photos/1/3");
+  expect(screen.getByText("Comments (1)")).toBeInTheDocument();
+
+  fireEvent.click(screen.getByRole("link", { name: "Photos uploaded: 1" }));
+  expect(await screen.findByText("Photos of Ian Malcolm (1)")).toBeInTheDocument();
 });
 
 test("updates the author's counts after posting a comment and uploading a photo", async () => {

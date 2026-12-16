@@ -1,0 +1,14 @@
+#userComments h2 { margin-top: 0; }
+#userComments a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+  border-top: 1px solid #ddd;
+  color: #222;
+  text-decoration: none;
+}
+#userComments a:hover { background: #f4f6f8; }
+#userComments img { width: 85px; height: 85px; object-fit: cover; border-radius: 4px; }
+#userComments p { margin: 4px 0; overflow-wrap: anywhere; }
+#userComments p:last-child { color: #666; font-size: 14px; }

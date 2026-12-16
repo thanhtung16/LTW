@@ -52,6 +52,45 @@ router.get("/list", requireLogin, async (request, response) => {
   }
 });
 
+// Số đỏ: lấy bình luận do người này viết trên tất cả các ảnh.
+router.get("/:id/comments", requireLogin, async (request, response) => {
+  try {
+    const userId = request.params.id;
+    if (!mongoose.isValidObjectId(userId)) {
+      return response.status(400).send("Invalid user ID.");
+    }
+
+    const user = await User.findById(userId, "_id first_name last_name");
+    if (!user) {
+      return response.status(400).send("User not found.");
+    }
+
+    // Một ảnh có thể có bình luận của nhiều người.
+    const photos = await Photo.find({ "comments.user_id": user._id }, "user_id file_name comments");
+    const comments = [];
+    for (const photo of photos) {
+      for (const item of photo.comments) {
+        if (String(item.user_id) === String(user._id)) {
+          comments.push({
+            _id: item._id,
+            comment: item.comment,
+            date_time: item.date_time,
+            photo_id: photo._id,
+            owner_id: photo.user_id,
+            file_name: photo.file_name,
+          });
+        }
+      }
+    }
+
+    // Hiện bình luận mới nhất trước.
+    comments.sort((a, b) => b.date_time - a.date_time);
+    response.json({ user, comments });
+  } catch (error) {
+    response.status(500).send("Could not load comments.");
+  }
+});
+
 // Lấy thông tin chi tiết khi bấm vào một người.
 router.get("/:id", requireLogin, async (request, response) => {
   try {

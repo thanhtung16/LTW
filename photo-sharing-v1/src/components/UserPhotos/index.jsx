@@ -4,11 +4,15 @@ import fetchModel, { postModel } from "../../lib/fetchModelData";
 import "./styles.css";
 
 function UserPhotos({ setTitle, refreshKey, onRefresh }) {
-  const { userId } = useParams();
+  const { userId, photoId } = useParams();
+  let url = "/photosOfUser/" + userId;
+  if (photoId) {
+    url += "?photoId=" + photoId;
+  }
   const [photos, setPhotos] = useState([]);
   const [name, setName] = useState("");
   const [error, setError] = useState("");
-  const [loadedUserId, setLoadedUserId] = useState(null);
+  const [loadedUrl, setLoadedUrl] = useState(null);
 
   // Lấy lại ảnh khi chọn người khác, đăng ảnh hoặc thêm bình luận.
   useEffect(() => {
@@ -17,14 +21,18 @@ function UserPhotos({ setTitle, refreshKey, onRefresh }) {
       setError("");
       try {
         const user = await fetchModel("/user/" + userId);
-        const data = await fetchModel("/photosOfUser/" + userId);
+        const data = await fetchModel(url);
         if (!active) return;
 
         const fullName = user.first_name + " " + user.last_name;
         setName(fullName);
-        setTitle("Photos of " + fullName);
+        if (photoId) {
+          setTitle("Photo by " + fullName);
+        } else {
+          setTitle("Photos of " + fullName);
+        }
         setPhotos(data);
-        setLoadedUserId(userId);
+        setLoadedUrl(url);
       } catch (problem) {
         if (active) setError(problem.message);
       }
@@ -35,7 +43,7 @@ function UserPhotos({ setTitle, refreshKey, onRefresh }) {
     return () => {
       active = false;
     };
-  }, [userId, refreshKey, setTitle]);
+  }, [userId, photoId, url, refreshKey, setTitle]);
 
   async function addComment(photoId, comment) {
     await postModel("/commentsOfPhoto/" + photoId, { comment: comment });
@@ -45,13 +53,15 @@ function UserPhotos({ setTitle, refreshKey, onRefresh }) {
   if (error) {
     return <span>{error}</span>;
   }
-  if (loadedUserId !== userId) {
+  if (loadedUrl !== url) {
     return <p>Loading...</p>;
   }
 
   return (
     <div id="userPhotos">
-      <h2>Photos of {name} ({photos.length})</h2>
+      {!photoId && <h2>Photos of {name} ({photos.length})</h2>}
+      {photoId && <h2>Photo by {name}</h2>}
+      {photoId && <p><Link to={"/photos/" + userId}>View all photos by {name}</Link></p>}
       {photos.length === 0 && <p>No photos yet.</p>}
       {photos.map((photo) => (
         <PhotoCard key={photo._id} photo={photo} name={name} onComment={addComment} />

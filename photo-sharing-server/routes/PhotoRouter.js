@@ -15,8 +15,22 @@ router.get("/:id", async (request, response) => {
       return response.status(400).send("User not found.");
     }
 
-    // Lấy ảnh mới nhất trước.
-    const photos = await Photo.find({ user_id: userId }).sort({ date_time: -1 });
+    // Số xanh: lấy tất cả ảnh của người được chọn.
+    const filter = { user_id: userId };
+
+    // Khi bấm vào một bình luận, chỉ lấy đúng ảnh chứa bình luận đó.
+    const photoId = request.query.photoId;
+    if (photoId !== undefined) {
+      if (typeof photoId !== "string" || !mongoose.isValidObjectId(photoId)) {
+        return response.status(400).send("Invalid photo ID.");
+      }
+      filter._id = photoId;
+    }
+
+    const photos = await Photo.find(filter).sort({ date_time: -1 });
+    if (photoId && photos.length === 0) {
+      return response.status(404).send("Photo not found.");
+    }
     const result = [];
 
     for (const photo of photos) {

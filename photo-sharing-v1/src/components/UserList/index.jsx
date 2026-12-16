@@ -45,8 +45,12 @@ function UserList({ refreshKey }) {
         {users.map((user) => (
           <li key={user._id}>
             <Link to={"/users/" + user._id}>{user.first_name} {user.last_name}</Link>
-            <b title="Photos uploaded" aria-label={"Photos uploaded: " + user.photoCount}>{user.photoCount}</b>
-            <b title="Comments written" aria-label={"Comments written: " + user.commentCount}>{user.commentCount}</b>
+            <Link to={"/photos/" + user._id} title="View photos" aria-label={"Photos uploaded: " + user.photoCount}>
+              <b>{user.photoCount}</b>
+            </Link>
+            <Link to={"/comments/" + user._id} title="View comments" aria-label={"Comments written: " + user.commentCount}>
+              <b>{user.commentCount}</b>
+            </Link>
           </li>
         ))}
       </ul>

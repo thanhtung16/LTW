@@ -9,11 +9,12 @@
   padding: 10px 0;
   border-bottom: 1px solid #eee;
 }
-#userList a { flex: 1; color: #1976d2; text-decoration: none; overflow-wrap: anywhere; }
+#userList li a:first-child { flex: 1; overflow-wrap: anywhere; }
+#userList a { color: #1976d2; text-decoration: none; }
 #userList a:hover { text-decoration: underline; }
 
 /* Số ảnh màu xanh, số bình luận màu đỏ. */
-#userList b {
+#userList a b {
   display: inline-block;
   min-width: 16px;
   padding: 0 4px;
@@ -24,4 +25,7 @@
   font-size: 13px;
   line-height: 24px;
 }
-#totals p:last-child b, #userList li b:last-child { background: #b52838; }
+#userList li a:last-child b { background: #b52838; }
+#userList a:hover b { box-shadow: 0 0 0 3px #d9e3ec; }
+#totals b { color: #197346; }
+#totals p:last-child b { color: #b52838; }

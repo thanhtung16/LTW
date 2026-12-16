@@ -5,6 +5,7 @@ import TopBar from "./components/TopBar";
 import UserDetail from "./components/UserDetail";
 import UserList from "./components/UserList";
 import UserPhotos from "./components/UserPhotos";
+import UserComments from "./components/UserComments";
 import LoginRegister from "./components/LoginRegister";
 import fetchModel, { postModel } from "./lib/fetchModelData";
 
@@ -96,7 +97,11 @@ function AppContent() {
               <Route path="/users" element={<p>Select a user to view their profile.</p>} />
               <Route path="/users/:userId" element={<UserDetail setTitle={setTitle} />} />
               <Route
-                path="/photos/:userId"
+                path="/comments/:userId"
+                element={<UserComments setTitle={setTitle} />}
+              />
+              <Route
+                path="/photos/:userId/:photoId?"
                 element={<UserPhotos setTitle={setTitle} refreshKey={refreshKey} onRefresh={refreshPhotos} />}
               />
               <Route path="*" element={<Navigate to={"/users/" + currentUser._id} replace />} />
