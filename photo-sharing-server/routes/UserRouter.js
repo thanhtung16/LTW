@@ -1,6 +1,7 @@
 const express = require("express");
 const mongoose = require("mongoose");
 const User = require("../db/userModel");
+const Photo = require("../db/photoModel");
 const { hashPassword } = require("../db/password");
 const router = express.Router();
 
@@ -11,11 +12,41 @@ function requireLogin(request, response, next) {
   next();
 }
 
-// Lấy danh sách bên trái. Chỉ cần mã, tên và họ.
+// Lấy danh sách người dùng. Chỉ đếm khi giao diện yêu cầu.
 router.get("/list", requireLogin, async (request, response) => {
   try {
-    const users = await User.find({}, "_id first_name last_name").sort({ first_name: 1 });
-    response.json(users);
+    const users = await User.find({}, "_id first_name last_name").sort({ first_name: 1 }).lean();
+    if (request.query.counts !== "true") {
+      return response.json(users);
+    }
+
+    // Tra người dùng theo mã để không phải tìm lại trong danh sách mỗi lần đếm.
+    const usersById = {};
+    for (const user of users) {
+      user.photoCount = 0;
+      user.commentCount = 0;
+      usersById[user._id] = user;
+    }
+
+    const photos = await Photo.find({}, "user_id comments.user_id").lean();
+    let totalComments = 0;
+    for (const photo of photos) {
+      const owner = usersById[photo.user_id];
+      if (owner) {
+        owner.photoCount++;
+      }
+
+      // Bình luận được tính cho người viết, kể cả khi viết dưới ảnh người khác.
+      for (const comment of photo.comments || []) {
+        totalComments++;
+        const author = usersById[comment.user_id];
+        if (author) {
+          author.commentCount++;
+        }
+      }
+    }
+
+    response.json({ users, totalPhotos: photos.length, totalComments });
   } catch (error) {
     response.status(500).send("Could not load the user list.");
   }

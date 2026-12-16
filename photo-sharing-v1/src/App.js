@@ -42,12 +42,17 @@ function AppContent() {
     }
   }
 
+  // Tải lại ảnh và số đếm sau khi đăng ảnh hoặc bình luận thành công.
+  function refreshPhotos() {
+    setRefreshKey((key) => key + 1);
+  }
+
   async function handleUpload(file) {
     const data = new FormData();
     data.append("uploadedphoto", file);
     try {
       await fetchModel("/photos/new", { method: "POST", body: data });
-      setRefreshKey(refreshKey + 1);
+      refreshPhotos();
       setError("");
       navigate("/photos/" + currentUser._id);
     } catch (problem) {
@@ -85,12 +90,15 @@ function AppContent() {
       <div id="page">
         {error && <span>{error}</span>}
         <div id="layout">
-          <UserList />
+          <UserList refreshKey={refreshKey} />
           <div id="content">
             <Routes>
               <Route path="/users" element={<p>Select a user to view their profile.</p>} />
               <Route path="/users/:userId" element={<UserDetail setTitle={setTitle} />} />
-              <Route path="/photos/:userId" element={<UserPhotos setTitle={setTitle} refreshKey={refreshKey} />} />
+              <Route
+                path="/photos/:userId"
+                element={<UserPhotos setTitle={setTitle} refreshKey={refreshKey} onRefresh={refreshPhotos} />}
+              />
               <Route path="*" element={<Navigate to={"/users/" + currentUser._id} replace />} />
             </Routes>
           </div>

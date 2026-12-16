@@ -3,52 +3,55 @@ import { Link, useParams } from "react-router-dom";
 import fetchModel, { postModel } from "../../lib/fetchModelData";
 import "./styles.css";
 
-function UserPhotos({ setTitle, refreshKey }) {
+function UserPhotos({ setTitle, refreshKey, onRefresh }) {
   const { userId } = useParams();
   const [photos, setPhotos] = useState([]);
   const [name, setName] = useState("");
   const [error, setError] = useState("");
-  const [loading, setLoading] = useState(true);
+  const [loadedUserId, setLoadedUserId] = useState(null);
 
-  // Lấy tên người dùng và danh sách ảnh của họ.
+  // Lấy lại ảnh khi chọn người khác, đăng ảnh hoặc thêm bình luận.
   useEffect(() => {
+    let active = true;
     async function loadPhotos() {
-      setLoading(true);
       setError("");
       try {
         const user = await fetchModel("/user/" + userId);
+        const data = await fetchModel("/photosOfUser/" + userId);
+        if (!active) return;
+
         const fullName = user.first_name + " " + user.last_name;
         setName(fullName);
         setTitle("Photos of " + fullName);
-
-        const data = await fetchModel("/photosOfUser/" + userId);
         setPhotos(data);
+        setLoadedUserId(userId);
       } catch (problem) {
-        setError(problem.message);
+        if (active) setError(problem.message);
       }
-      setLoading(false);
     }
 
     loadPhotos();
+    // Bỏ qua kết quả cũ nếu người dùng đã đổi trang hoặc vừa gửi yêu cầu mới.
+    return () => {
+      active = false;
+    };
   }, [userId, refreshKey, setTitle]);
 
-  // Sau khi đăng bình luận, lấy lại danh sách ảnh có bình luận mới.
   async function addComment(photoId, comment) {
     await postModel("/commentsOfPhoto/" + photoId, { comment: comment });
-    const data = await fetchModel("/photosOfUser/" + userId);
-    setPhotos(data);
+    onRefresh();
   }
 
-  if (loading) {
-    return <p>Loading...</p>;
-  }
   if (error) {
     return <span>{error}</span>;
+  }
+  if (loadedUserId !== userId) {
+    return <p>Loading...</p>;
   }
 
   return (
     <div id="userPhotos">
-      <h2>Photos of {name}</h2>
+      <h2>Photos of {name} ({photos.length})</h2>
       {photos.length === 0 && <p>No photos yet.</p>}
       {photos.map((photo) => (
         <PhotoCard key={photo._id} photo={photo} name={name} onComment={addComment} />
@@ -78,7 +81,7 @@ function PhotoCard({ photo, name, onComment }) {
       <img src={"/images/" + photo.file_name} alt={"Photo by " + name} />
       <p>Posted on {new Date(photo.date_time).toLocaleString("en-US")}</p>
 
-      <h3>Comments</h3>
+      <h3>Comments ({photo.comments.length})</h3>
       {photo.comments.length === 0 && <p>No comments yet.</p>}
       <ul>
         {photo.comments.map((item) => (

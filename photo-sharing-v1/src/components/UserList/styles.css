@@ -1,5 +1,27 @@
-#userList h2 { margin-top: 0; }
+#userList h2 { margin: 0 0 14px; }
+#totals { display: flex; flex-wrap: wrap; gap: 12px; }
+#totals p { margin: 0; font-size: 14px; color: #444; }
 #userList ul { padding: 0; list-style: none; }
-#userList li { padding: 9px 0; border-bottom: 1px solid #eee; }
-#userList a { color: #1976d2; text-decoration: none; }
+#userList li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+}
+#userList a { flex: 1; color: #1976d2; text-decoration: none; overflow-wrap: anywhere; }
 #userList a:hover { text-decoration: underline; }
+
+/* Số ảnh màu xanh, số bình luận màu đỏ. */
+#userList b {
+  display: inline-block;
+  min-width: 16px;
+  padding: 0 4px;
+  border-radius: 12px;
+  background: #197346;
+  color: white;
+  text-align: center;
+  font-size: 13px;
+  line-height: 24px;
+}
+#totals p:last-child b, #userList li b:last-child { background: #b52838; }
